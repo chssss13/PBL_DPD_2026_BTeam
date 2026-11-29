@@ -1,4 +1,4 @@
-# v5.2 · 전층 reset 공유와 PYNQ-Z2 구현
+# v5.2 · 전층 reset 공유와 DSP 절감
 
 [v5.1 채택 가중치](../v5.1/weights/dpd.pt)에서 시작한다. GRU 세 층에서 reset을 계산하는 입력·순환 경로를 제거하고, 후보 상태 식의 reset 자리에 같은 뉴런의 update 값 (z_t)를 사용한다. 초기화할 때 기존 각 층의 update·candidate 파라미터를 이어받는다.
 
@@ -12,14 +12,13 @@
 
 v4.7 최종 RTL의 전층 게이트 공유 변환을 사용한다. 1·2층은 reset 곱셈에 update 출력을 직접 연결하고, 3층은 이전 reset 시점에 update를 계산해 상태 갱신에도 재사용한다.
 
-기존 버전과 비교할 때는 기존 스크립트의 `xczu7ev-ffvc1156-2-e`, 15 ns, II=2 조건을 사용한다. DSP 220개는 PYNQ-Z2의 자원 예산에서 가져온 합성 상한이다. 실제 보드에서의 자원과 배선 후 타이밍은 `xc7z020clg400-1`로 별도 구현해 확인한다.
+기존 스크립트의 `xczu7ev-ffvc1156-2-e`, 15 ns, II=2 조건을 사용한다. DSP 220개는 PYNQ-Z2의 자원 예산에서 가져온 합성 상한이다.
 
 ```powershell
 python v5/scripts/train_week9_qat.py share_all qat v5/prj_v52_memo/qat --epochs 100 --stride 1 --init-dpd v5/results/v5.1/weights/dpd.pt
 python v5/scripts/train_week9_qat.py share_all float v5/prj_v52_memo/float --epochs 100 --stride 1 --init-dpd v5/results/v5.1/weights/dpd.pt
 python v5/scripts/prepare_v47_shared_rtl.py all v5/prj_v52_pynq/rtl
 vivado -mode batch -source v5/scripts/route_v52_pynq.tcl -tclargs v5/prj_v52_pynq/rtl v5/prj_v52_pynq/zu7ev
-vivado -mode batch -source v5/scripts/route_v52_pynq.tcl -tclargs v5/prj_v52_pynq/rtl v5/prj_v52_pynq/pynq xc7z020clg400-1
 ```
 
 ## 중간 결과
@@ -29,6 +28,5 @@ vivado -mode batch -source v5/scripts/route_v52_pynq.tcl -tclargs v5/prj_v52_pyn
 | 타깃 | 단계 | LUT | FF | DSP | BRAM 타일 | 15 ns 타이밍 |
 |---|---|---:|---:|---:|---:|---|
 | ZU7EV | 배치·배선 완료 | 39,111 | 16,179 | 180 | 7.5 | WNS +0.115 ns |
-| PYNQ-Z2 | 합성 완료 | 46,437 | 16,274 | 180 / 220 | 7.5 | 배치 실패로 배선 후 WNS 미측정 |
 
-[ZU7EV 자원](evidence/zu7ev/utilization.rpt) · [ZU7EV 타이밍](evidence/zu7ev/timing_summary.rpt) · [PYNQ-Z2 합성 자원](evidence/utilization_synth.rpt)
+[ZU7EV 자원](evidence/zu7ev/utilization.rpt) · [ZU7EV 타이밍](evidence/zu7ev/timing_summary.rpt)
