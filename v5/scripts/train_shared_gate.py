@@ -121,12 +121,18 @@ def main():
     baseline = copy.deepcopy(dpd).requires_grad_(False) if not (args.scratch or init_dpd) else None
     layers = {'layer2': [1], 'all': [0, 1, 2], 'input23': [1, 2], 'original': []}[args.scope]
     cell_type = InputOnlyGatesGRU if args.scope == 'input23' else SharedGateGRU
+    state = torch.load(init_dpd, map_location='cpu', weights_only=True) if init_dpd else None
+    if state is not None and state.keys() == dpd.state_dict().keys() and all(
+        value.shape == state[name].shape for name, value in dpd.state_dict().items()
+    ):
+        dpd.load_state_dict(state)
+        state = None
     for index in layers:
         gru = dpd.backbone.rnn.rnn_layers[index]
         dpd.backbone.rnn.rnn_layers[index] = cell_type(gru)
 
-    if init_dpd:
-        dpd.load_state_dict(torch.load(init_dpd, map_location='cpu', weights_only=True))
+    if state is not None:
+        dpd.load_state_dict(state)
     if baseline is None:
         baseline = copy.deepcopy(dpd).requires_grad_(False)
 

@@ -162,10 +162,14 @@ def main():
     parser.add_argument("output",type=Path)
     parser.add_argument("--epochs",type=int,default=100)
     parser.add_argument("--stride",type=int,default=50)
+    parser.add_argument("--init-dpd", type=Path, help="Initialize from an existing full GRU checkpoint.")
     parser.add_argument("--scratch", action="store_true", help="Use the original 100-epoch FP32 training protocol with fresh initialization.")
     parser.add_argument("--loader-shuffle", action="store_true",
                         help="Use shuffled PyTorch DataLoader batches for a scratch reproduction trial.")
     args = parser.parse_args()
+    if args.scratch and args.init_dpd:
+        parser.error("--init-dpd cannot be used with --scratch")
+    init_dpd = args.init_dpd.resolve() if args.init_dpd else None
     if args.loader_shuffle and not args.scratch:
         parser.error("--loader-shuffle requires --scratch")
     if args.scratch and args.mode != "float":
@@ -183,6 +187,8 @@ def main():
         if args.scratch and stage == "train_dpd":
             continue
         checkpoint, = (Path("save/DPA_200MHz")/stage).glob("*.pt")
+        if stage == "train_dpd" and init_dpd:
+            checkpoint = init_dpd
         m.load_state_dict(torch.load(checkpoint,map_location="cpu",weights_only=True))
         m.eval()
     pa.requires_grad_(False)
@@ -224,6 +230,7 @@ def main():
         "shuffle": "pytorch_dataloader" if args.loader_shuffle else "torch_randperm",
         "frames": len(frames), "seed": 4574, "lr": lr, "epochs": args.epochs, "target_gain": gain,
         "initialization": "scratch" if args.scratch else "pretrained",
+        "init_dpd": str(init_dpd.relative_to(ROOT)) if init_dpd and init_dpd.is_relative_to(ROOT) else str(init_dpd) if init_dpd else None,
         "selection": "validation FP32 mean ACLR" if args.scratch else "validation fixed-point mean ACLR",
         "optimizer": "AdamW", "weight_decay": .01, "clip": 200, "scheduler_patience": 5,
         "lr_decay_start_epoch": 93 if args.scratch else 0,

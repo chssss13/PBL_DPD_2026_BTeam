@@ -1,0 +1,3 @@
+file                                              T     NMSE      EVM   ACPR_L   ACPR_R   Δ vs first
+baseline.txt                                   7680   -14.99   -16.20   -33.31   -32.51   NMSE+0.00  ACPR_L+0.00  ACPR_R+0.00
+candidate.txt                                  7680   -31.19   -33.23   -39.19   -40.17   NMSE-16.20  ACPR_L-5.88  ACPR_R-7.65

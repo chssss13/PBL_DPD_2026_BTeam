@@ -1,37 +1,27 @@
-# v5.1 ? v4.7 기존 GRU QAT 미세조정
+# v5.1 · v4.7 기존 GRU에 가중치·bias QAT 적용
 
-배포 DPD 가중치에서 시작해 기존 3층 GRU와 고정 PA를 유지했다. 학습 데이터 분할은 23,040 / 7,680 / 7,680이며 seed 4574, frame 50, batch 64, AdamW, MSE, 시작 학습률 0.00025, 최대 100 epoch를 사용했다. 학습 프레임 간격은 메모에 명시되지 않아 stride 1을 적용했다.
+**v5.1은 기존 가중치·bias 전용 QAT의 epoch 19 체크포인트를 채택한다.** v4.7의 3층 GRU를 유지하고, 고정소수점 HLS C-sim 출력을 PA 대리모델에 통과시켰을 때 **NMSE −45.42 dB**를 얻은 가중치다. v4.7 배포 가중치 대비 NMSE가 **0.23 dB**, EVM이 **0.46 dB** 좋아졌고, 좌측 ACPR은 **0.36 dB** 나빠졌다. 이번 채택은 NMSE를 기준으로 했다.
 
-FP32 미세조정과 QAT를 비교한다. QAT 순전파는 v4.7의 가중치·bias, 중간 고정소수점 연산, FEx와 활성화 근사를 Python으로 모사하며 역전파에는 STE를 사용한다. HW 평가 행은 같은 Python 참조 계산과 2,560샘플 상태 초기화 간격을 사용한다. HLS C-sim과 RTL 평가는 별도다. 최종 가중치는 검증 평균 ACLR 최솟값을 기준으로 고른다.
+[채택 가중치](weights/dpd.pt) · [검증 이력](evidence/adopted/validation.json)
 
-```powershell
-python v5/scripts/train_week9_qat.py original float v5/prj_week9_v47_qat/float --epochs 100 --stride 1
-python v5/scripts/train_week9_qat.py original qat v5/prj_week9_v47_qat/qat --epochs 100 --stride 1
-```
+## 메모 권장 설정을 적용한 실험
 
-학습 로그, 검증 이력, 설정, 체크포인트는 `v5/prj_week9_v47_qat`에 저장한다. 기존 가중치·bias 전용 QAT의 C-sim 결과는 [기존 결과](../experiments/HARDWARE_TRAINING.md)에 있다.
+v4.7 배포 가중치에서 시작해 기존 GRU와 고정 PA를 유지했다. 학습·검증·테스트는 23,040 / 7,680 / 7,680샘플로 분할했다. Seed 4574, frame 50, batch 64, AdamW, MSE, 시작 학습률 0.00025, 최대 100 epoch를 적용했다. 메모에 명시되지 않은 프레임 간격은 stride 1로 정했다. QAT 순전파에서 가중치·bias, 중간 고정소수점 연산, FEx와 활성화 근사를 Python으로 모사했다.
 
-| 테스트 조건 | NMSE (dB) | EVM (dB) | ACLR 좌 / 우 (dBc) | 선택 epoch | 선택 시점 학습률 | 실행 시간 |
-|---|---:|---:|---:|---:|---:|---:|
-| 배포 가중치 FP32 (원본 기록) | −45.52 | −49.42 | −53.59 / −50.43 | 93 | 0.001 | — |
-| 배포 가중치 + HW 참조 | -45.19 | -48.90 | -53.43 / -50.25 | — | — | — |
-| FP32 미세조정 + HW 참조 | -45.19 | -48.90 | -53.43 / -50.25 | 0 | 0.00025 | 397초 |
-| QAT 미세조정 + HW 참조 | -45.19 | -48.90 | -53.43 / -50.25 | 0 | 0.00025 | 1354초 |
+FP32 미세조정과 QAT는 모두 20 epoch에서 조기 종료됐고, 검증 평균 ACLR 기준으로 두 실험에서 모두 배포 가중치(epoch 0)가 선택됐다. 실제로 학습한 QAT 후보 중에는 **epoch 6**의 검증 평균 ACLR이 가장 낮았다. 이 후보의 검증 NMSE는 **−45.2167 dB**로 배포 가중치의 **−45.2263 dB**보다 약 **0.01 dB** 나빠졌고, 평균 ACLR도 **−51.42 dBc**로 배포 가중치의 **−51.56 dBc**보다 **0.14 dB** 나빠졌다. epoch 6 수치는 Python 고정소수점 HW 참조 모델의 검증 결과다. [QAT 설정](evidence/qat/config.json) · [검증 이력](evidence/qat/history.json) · [FP32 비교](evidence/float/history.json)
 
-## 결과 해석
+## 채택 가중치의 학습 방식
 
-FP32 미세조정과 QAT는 모두 20 epoch에서 조기 종료됐다. 검증 평균 ACLR이 가장 낮은 체크포인트는 두 실험 모두 배포 가중치(epoch 0)였다.
-
-동일한 Python 고정소수점 HW 참조 평가에서 v5.1의 최종 PA 성능은 v4.7과 같았다. NMSE −45.19 dB, EVM −48.90 dB, ACPR 좌·우 −53.43 / −50.25 dBc로 개선량은 모두 0.00 dB다.
+배포 가중치에서 출발해 학습 순전파에 가중치 14/4와 bias 15/3 양자화를 적용했다. PA는 고정했고, Adam 학습률 0.00025로 2,560샘플 구간을 한 개씩 학습했다. 총 100 epoch 중 검증 NMSE가 가장 낮았던 **epoch 19**를 선택했다. [학습 코드](../../scripts/train_shared_gate.py) · [이전 실험 기록](../experiments/HARDWARE_TRAINING.md)
 
 ## 동일 HLS C-sim 비교
 
-v4.7과 같은 GRU 연산을 사용하는 HLS C 모델에 각 체크포인트를 내보내 같은 테스트 벡터 7,680샘플과 2,560샘플 상태 초기화 간격으로 실행했다. C-sim 출력을 동일 PA 모델로 평가했다.
+세 체크포인트를 동일한 GRU HLS C 모델에 넣어 테스트 7,680샘플을 처리했다. 은닉 상태를 2,560샘플마다 초기화하고, C-sim 출력을 동일 PA 대리모델로 평가했다.
 
-| 적용 가중치 | NMSE (dB) | EVM (dB) | ACPR 좌 / 우 (dBc) |
+| 가중치 | NMSE (dB) | EVM (dB) | ACPR 좌 / 우 (dBc) |
 |---|---:|---:|---:|
-| 배포 가중치 | −45.19 | −48.90 | −53.43 / −50.25 |
-| v5.1 최종 선택 · epoch 0 | −45.19 | −48.90 | −53.43 / −50.25 |
-| 이전 가중치·bias 전용 QAT | −45.42 | −49.36 | −53.07 / −50.26 |
+| v4.7 배포 가중치 | −45.19 | −48.90 | −53.43 / −50.25 |
+| 메모 방식 선택 · epoch 0 | −45.19 | −48.90 | −53.43 / −50.25 |
+| **v5.1 채택 · 가중치·bias QAT, epoch 19** | **−45.42** | **−49.36** | **−53.07 / −50.26** |
 
-v5.1의 최종 선택 가중치는 모든 텐서가 배포 가중치와 같았고 C-sim 출력 파일의 SHA-256도 일치했다. 이전 QAT는 배포 가중치 대비 NMSE가 0.23 dB 낮았고, 좌측 ACPR은 0.36 dB 높았다. [이전 실험 설정과 결과](../experiments/HARDWARE_TRAINING.md)
+메모 방식에서 선택한 epoch 0과 v4.7 배포 가중치의 C-sim 출력은 SHA-256까지 일치했다.
