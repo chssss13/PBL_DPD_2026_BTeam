@@ -1,5 +1,24 @@
 # v6.2 · GRU 연산 경로 단축
 
+## FEx 진폭·세제곱 진폭 직접 조회
+
+v4.7 최종 RTL의 역수 ROM을 45비트로 확장해 역수, 진폭, 세제곱 진폭을 같은 주소에서 읽는다. 기존 주소·읽기 enable·출력 지연을 사용한다. 진폭과 세제곱 진폭의 소비 경로는 각각 기존 곱셈 후 반올림·포화 결과 대신 ROM 출력에 연결한다.
+
+XSim에서 원본 RTL의 곱셈·반올림·포화 논리로 16,384개 항목을 생성했다. 별도의 정수 고정소수점 계산으로 전 항목이 일치함을 확인했다. ZU7EV·15 ns·DSP 상한 220개 구현과 전체 코어 검증은 결과 확인 전이다.
+
+```powershell
+python v6/scripts/prepare_v62_fex_rom.py v5/prj_v62_fex_rom/rtl
+Push-Location v5/prj_v62_fex_rom
+xvlog --sv fex_table.sv
+xelab fex_table -s fex_table
+xsim fex_table -runall
+Copy-Item fex_packed.dat rtl/ResGRU_Loop_LOOP_T_proc_fex_inverse_rom_ROM_1P_BRAM_1R.dat
+Pop-Location
+vivado -mode batch -source v5/scripts/route_v52_pynq.tcl -tclargs v5/prj_v62_fex_rom/rtl v5/prj_v62_fex_rom/routed
+```
+
+## 앞선 후보
+
 **반올림·포화 병렬화 후보 폐기.** ZU7EV·15 ns 배치·배선에서 WNS가 기준 대비 0.921 ns 악화됐다.
 
 [반올림·포화 후보 배선 후 타이밍](evidence/round_sat/timing_summary.rpt) · [배선 후 자원](evidence/round_sat/utilization.rpt)
@@ -39,4 +58,19 @@ python v6/scripts/prepare_v62_fex_pipeline.py v5/prj_v62_fex_pipeline
 python v5/scripts/export_shared_weights.py v5/results/v5.1/weights/dpd.pt v5/prj_v62_fex_pipeline/golden
 $env:V62_FEX_RUN = 'v5/prj_v62_fex_pipeline'
 vitis_hls -f v6/scripts/run_v62_fex_pipeline.tcl
+```
+
+## 최악 경로의 곱셈 폭 점검
+
+`U785`의 역수 ROM은 16,384개 항목이 1024~32767 범위여서 unsigned 15비트를 모두 사용한다. 다른 입력인 `amp2`는 I/Q 제곱합을 signed 15비트 포화 자료형으로 변환한 값이다. 유효 샘플에서 최상위 부호 비트가 0이므로 이 입력을 unsigned 14비트로 표현하고 곱 결과를 30비트로 0 확장할 수 있다.
+
+`U651`의 29비트 입력은 두 활성 슬롯에서 각각 14비트 가중치 `W_ir_1_1_2`와 `W_inj_4_3`를 부호 확장한 값이다. 15×14 signed 곱으로 표현해도 29비트 결과를 유지할 수 있다. 기준 배선 결과에서 `U651`은 이미 DSP 1개를 사용한다. 폭 표기가 합성 후에도 실제 지연이나 자원 차이를 만드는지는 별도 구현으로 확인해야 한다.
+
+## FEx 제곱합 입력 폭 축소 후보
+
+v4.7 최종 RTL에서 `U785` 곱셈의 첫 번째 입력을 unsigned 14비트로 바꿨다. 두 번째 입력의 unsigned 15비트와 모듈의 30비트 출력은 유지했다. ZU7EV·15 ns·DSP 상한 220개로 구현 중이다. 전체 RTL 출력 비교와 배선 후 자원·타이밍 측정은 대기 중이다.
+
+```powershell
+python v6/scripts/prepare_v62_fex_width.py v5/prj_v62_fex_width/rtl
+vivado -mode batch -source v5/scripts/route_v52_pynq.tcl -tclargs v5/prj_v62_fex_width/rtl v5/prj_v62_fex_width/routed
 ```
