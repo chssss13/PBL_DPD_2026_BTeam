@@ -1,0 +1,6 @@
+metric	T1_baseline	T1_reroute	delta
+LUT	41292	41309	17
+FF	19835	19835	0
+DSP	220	220	0
+BRAM	10.5	10.5	0.0
+WNS_15ns	0.054	0.176	0.122
