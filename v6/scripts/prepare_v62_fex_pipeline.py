@@ -17,7 +17,7 @@ def main():
     loop = "    LOOP_T: for (int t = 0; t < TIME_STEP; t++) {"
     if code.count(old) != 1 or code.count(loop) != 1:
         raise ValueError("Unexpected FEx loop")
-    code = code.replace(old, "").replace(loop, """+    // Prime sample zero. Each loop iteration consumes the previous FEx result.
+    code = code.replace(old, "").replace(loop, """    // Prime sample zero. Each loop iteration consumes the previous FEx result.
     #pragma HLS ARRAY_PARTITION variable=x_w_fex complete
     FEX_PRIME: FExLayer<data_t>(IQ_seq[0][0], IQ_seq[0][1], x_w_fex);
 
