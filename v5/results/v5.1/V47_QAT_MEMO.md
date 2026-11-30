@@ -25,3 +25,15 @@ FP32 미세조정과 QAT는 모두 20 epoch에서 조기 종료됐고, 검증 �
 | **v5.1 채택 · 가중치·bias QAT, epoch 19** | **−45.42** | **−49.36** | **−53.07 / −50.26** |
 
 메모 방식에서 선택한 epoch 0과 v4.7 배포 가중치의 C-sim 출력은 SHA-256까지 일치했다.
+
+## DSP 상한 220개 합성 실험
+
+v5.1이 사용하는 v4.7 RTL을 그대로 합성했다. Vivado 2024.1에서 ZU7EV `xczu7ev-ffvc1156-2-e`, 15 ns, OOC, `AreaOptimized_high` 조건에 `-max_dsp 220`을 추가했다.
+
+| LUT | FF | DSP | BRAM 타일 | 합성 WNS |
+|---:|---:|---:|---:|---:|
+| 56,604 | 19,717 | 220 | 7.5 | −2.227 ns |
+
+같은 상한을 적용한 v5.2와 합성 단계에서 비교하면 v5.2의 전층 reset 공유 RTL은 LUT 12,186개, FF 3,609개, DSP 40개를 덜 사용한다. 위 WNS는 합성 단계의 추정치다.
+
+[합성 자원](evidence/dsp220/utilization_synth.rpt) · [합성 타이밍](evidence/dsp220/timing_synth.rpt) · [실행 Tcl](evidence/dsp220/synth.tcl)

@@ -1,6 +1,6 @@
-# v5.2 · 전층 reset 공유와 DSP 절감
+# v5.2 · 전층 reset 공유 실험
 
-[v5.1 채택 가중치](../v5.1/weights/dpd.pt)에서 시작한다. GRU 세 층에서 reset을 계산하는 입력·순환 경로를 제거하고, 후보 상태 식의 reset 자리에 같은 뉴런의 update 값 (z_t)를 사용한다. 초기화할 때 기존 각 층의 update·candidate 파라미터를 이어받는다.
+GRU 세 층에서 reset을 계산하는 입력·순환 경로를 제거하고, 후보 상태 식의 reset 자리에 같은 뉴런의 update 값 (z_t)를 사용한다. 미세조정은 [v5.1 채택 가중치](../v5.1/weights/dpd.pt)의 update·candidate 파라미터에서 시작했다.
 
 ## 재학습과 정확도
 
@@ -21,9 +21,28 @@ python v5/scripts/prepare_v47_shared_rtl.py all v5/prj_v52_pynq/rtl
 vivado -mode batch -source v5/scripts/route_v52_pynq.tcl -tclargs v5/prj_v52_pynq/rtl v5/prj_v52_pynq/zu7ev
 ```
 
-## 중간 결과
+## 미세조정 결과
 
-가중치·bias 전용 QAT의 고정소수점 C-sim PA 결과는 NMSE −31.21 dB, EVM −33.25 dB, 좌·우 ACPR −39.25 / −40.20 dBc다. 메모 권장 설정으로 실행하는 QAT와 FP32 비교는 진행 중이다. 각 학습에서 검증 평균 ACLR로 체크포인트를 고른 뒤, 동일 C-sim PA 평가에서 좌·우 ACPR 기준을 충족한 후보 중 NMSE가 가장 낮은 후보를 채택 대상으로 삼는다. [기존 방식 PA 결과](evidence/pa.txt) · [기존 방식 가중치](evidence/dpd.pt) · [검증 이력](evidence/validation.json)
+같은 고정소수점 HLS C-sim과 PA 평가에서 세 후보 모두 팀 정확도 기준에 미달했다.
+
+| 학습 방식 | NMSE (dB) | EVM (dB) | ACPR 좌 / 우 (dBc) |
+|---|---:|---:|---:|
+| [가중치·bias 전용 QAT](evidence/pa.txt) | −31.21 | −33.25 | −39.25 / −40.20 |
+| [메모 방식 FP32 미세조정](memo/float/pa.txt) | −43.30 | −45.95 | −50.00 / −48.82 |
+| [메모 방식 QAT](memo/qat/pa.txt) | −34.24 | −36.82 | −46.94 / −46.04 |
+
+## FP32 초기학습 결과
+
+기존 GRU와 전층 reset 공유 모델을 각각 200 epoch 학습했다. 검증 NMSE와 좌·우 ACPR의 기준 대비 미달량을 함께 계산해 가장 큰 미달량이 가장 작은 epoch를 선택했다.
+
+| 모델 | 선택 epoch | 테스트 NMSE (dB) | 테스트 ACPR 좌 / 우 (dBc) |
+|---|---:|---:|---:|
+| 기존 GRU | 200 | −45.42 | −52.50 / −49.96 |
+| 전층 reset 공유 | 157 | −44.15 | −50.47 / −47.94 |
+
+이 표는 FP32 테스트 결과이며, 초기학습 체크포인트의 HLS C-sim 평가는 미실행이다. [실행 결과](scratch/status.json) · [전층 공유 체크포인트](scratch/share_all/best.pt)
+
+## 배치·배선 결과
 
 | 타깃 | 단계 | LUT | FF | DSP | BRAM 타일 | 15 ns 타이밍 |
 |---|---|---:|---:|---:|---:|---|

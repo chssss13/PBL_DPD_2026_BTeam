@@ -1,0 +1,2 @@
+﻿file                                              T     NMSE      EVM   ACPR_L   ACPR_R   ? vs first
+v52memo_float_out.txt                          7680   -43.30   -45.95   -50.00   -48.82   NMSE+0.00  ACPR_L+0.00  ACPR_R+0.00

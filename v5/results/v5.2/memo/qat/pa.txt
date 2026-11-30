@@ -1,0 +1,2 @@
+﻿file                                              T     NMSE      EVM   ACPR_L   ACPR_R   ? vs first
+v52memo_qat_out.txt                            7680   -34.24   -36.82   -46.94   -46.04   NMSE+0.00  ACPR_L+0.00  ACPR_R+0.00

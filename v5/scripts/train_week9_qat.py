@@ -162,11 +162,17 @@ def main():
     parser.add_argument("output",type=Path)
     parser.add_argument("--epochs",type=int,default=100)
     parser.add_argument("--stride",type=int,default=50)
+    parser.add_argument("--validation-limits", nargs=3, type=float,
+                        metavar=("NMSE", "ACLR_L", "ACLR_R"),
+                        help="Select by smallest worst shortfall from the three validation targets.")
     parser.add_argument("--init-dpd", type=Path, help="Initialize from an existing full GRU checkpoint.")
     parser.add_argument("--scratch", action="store_true", help="Use the original 100-epoch FP32 training protocol with fresh initialization.")
     parser.add_argument("--loader-shuffle", action="store_true",
                         help="Use shuffled PyTorch DataLoader batches for a scratch reproduction trial.")
     args = parser.parse_args()
+    if args.validation_limits and not args.scratch:
+        parser.error("--validation-limits requires --scratch")
+    limits = dict(zip(("nmse", "aclr_l", "aclr_r"), args.validation_limits or ()))
     if args.scratch and args.init_dpd:
         parser.error("--init-dpd cannot be used with --scratch")
     init_dpd = args.init_dpd.resolve() if args.init_dpd else None
@@ -231,7 +237,9 @@ def main():
         "frames": len(frames), "seed": 4574, "lr": lr, "epochs": args.epochs, "target_gain": gain,
         "initialization": "scratch" if args.scratch else "pretrained",
         "init_dpd": str(init_dpd.relative_to(ROOT)) if init_dpd and init_dpd.is_relative_to(ROOT) else str(init_dpd) if init_dpd else None,
-        "selection": "validation FP32 mean ACLR" if args.scratch else "validation fixed-point mean ACLR",
+        "selection": ("validation worst shortfall, total shortfall, then mean ACLR" if limits else
+                      "validation FP32 mean ACLR" if args.scratch else "validation fixed-point mean ACLR"),
+        "validation_limits": limits,
         "optimizer": "AdamW", "weight_decay": .01, "clip": 200, "scheduler_patience": 5,
         "lr_decay_start_epoch": 93 if args.scratch else 0,
         "early_stop_patience": None if args.scratch else 12,
@@ -241,7 +249,8 @@ def main():
     if not args.scratch:
         (output/"baseline_test.json").write_text(json.dumps(evaluate(test),indent=2))
     history=[]
-    best=float("inf")
+    best=(float("inf"),)
+    best_epoch = None
     for epoch in range(args.epochs+1):
         if epoch:
             batches = loader if loader is not None else (
@@ -263,13 +272,18 @@ def main():
         history.append(record)
         print(json.dumps(record),flush=True)
         (output/"history.json").write_text(json.dumps(history,indent=2))
-        if (epoch > 0 or not args.scratch) and score<best:
-            best,best_epoch=score,epoch
+        shortfalls = [max(0.0, record[name] - limit) for name, limit in limits.items()]
+        rank = (max(shortfalls), sum(shortfalls), score) if limits else (score,)
+        if (epoch > 0 or not args.scratch) and rank < best:
+            best,best_epoch=rank,epoch
             torch.save(candidate.state_dict(),output/"best.pt")
         if not args.scratch or epoch>=93:
             scheduler.step(score)
         if not args.scratch and epoch>=20 and epoch-best_epoch>=12:
             break
+    if best_epoch is None:
+        (output/"test.json").write_text(json.dumps({"best_epoch": None, "test": None, "seconds": time.monotonic()-start}, indent=2))
+        return
     candidate.load_state_dict(torch.load(output/"best.pt",weights_only=True))
     (output/"test.json").write_text(json.dumps({"best_epoch":best_epoch,"test":evaluate(test,fixed=not args.scratch),"seconds":time.monotonic()-start},indent=2))
 
