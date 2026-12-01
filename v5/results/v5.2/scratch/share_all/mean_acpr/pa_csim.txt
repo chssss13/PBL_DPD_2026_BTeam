@@ -1,0 +1,2 @@
+﻿file                                              T     NMSE      EVM   ACPR_L   ACPR_R   ? vs first
+v52scratchacpr_out.txt                         7680   -43.44   -46.35   -50.33   -47.91   NMSE+0.00  ACPR_L+0.00  ACPR_R+0.00

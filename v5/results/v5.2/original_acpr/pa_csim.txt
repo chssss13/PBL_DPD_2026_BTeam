@@ -1,0 +1,2 @@
+﻿file                                              T     NMSE      EVM   ACPR_L   ACPR_R   ? vs first
+v52originalacpr_out.txt                        7680   -43.14   -45.38   -50.94   -49.33   NMSE+0.00  ACPR_L+0.00  ACPR_R+0.00

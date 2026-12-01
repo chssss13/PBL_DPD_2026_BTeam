@@ -17,8 +17,11 @@ def main():
     fixture = root / 'v4/result/v4.1/golden/vectors'
     args.out.mkdir(parents=True)
     shutil.copytree(fixture, args.out / 'vectors')
-    weights = args.out / 'weights'
-    weights.mkdir()
+    write_weights(state, args.out / 'weights')
+
+
+def write_weights(state, weights):
+    weights.mkdir(exist_ok=True)
 
     def write(name, values):
         np.savetxt(weights / f'{name}.txt', values.detach().reshape(-1).numpy(), fmt='%.12g')

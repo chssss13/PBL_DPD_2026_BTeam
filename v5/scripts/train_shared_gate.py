@@ -89,6 +89,9 @@ def main():
     parser.add_argument('--scope', choices=['layer2', 'all', 'input23', 'original'], required=True)
     parser.add_argument('--epochs', type=int, default=100)
     parser.add_argument('--qat', action='store_true', help='Quantize DPD parameters in the forward pass.')
+    parser.add_argument('--save-epochs', action='store_true', help='Save checkpoints for fixed-point validation.')
+    parser.add_argument('--validation-limits', nargs=3, type=float, metavar=('NMSE', 'ACLR_L', 'ACLR_R'),
+                        help='Rank trained epochs by threshold shortfall, then validation NMSE.')
     initialization = parser.add_mutually_exclusive_group()
     initialization.add_argument('--scratch', action='store_true', help='Start with freshly initialized DPD parameters.')
     initialization.add_argument('--init-dpd', type=Path, help='Load a checkpoint with this candidate architecture.')
@@ -104,7 +107,7 @@ def main():
         parser.error('Choose a new output directory and a nonnegative epoch count.')
     os.chdir(DATA)
     sys.path.insert(0, str(TOOLS))
-    from eval_pa import load_dataset, models, set_target_gain
+    from eval_pa import load_dataset, metrics, models, set_target_gain
 
     torch.set_num_threads(2)
     torch.manual_seed(4574)
@@ -138,7 +141,8 @@ def main():
 
     train_x, train_y, val_x, _, test_x, _ = load_dataset('DPA_200MHz')
     gain = float(set_target_gain(train_x, train_y))
-    segment = json.loads(Path('datasets/DPA_200MHz/spec.json').read_text())['nperseg']
+    spec = json.loads(Path('datasets/DPA_200MHz/spec.json').read_text())
+    segment = spec['nperseg']
     train, val, test = [torch.tensor(x, dtype=torch.float32).reshape(-1, segment, 2)
                         for x in (train_x, val_x, test_x)]
     optimizer = torch.optim.Adam(dpd.parameters(), lr=0.00025, foreach=False)
@@ -152,7 +156,11 @@ def main():
         prediction = pa(protect_zero(predict(model, data)))
         return (prediction - target).square().mean() / target.square().mean()
 
-    best, best_epoch, history = float('inf'), 0, []
+    limits = args.validation_limits
+    best, best_epoch, history = (float('inf'),), 0, []
+    validation = []
+    if args.save_epochs:
+        (out / 'epochs').mkdir(parents=True)
     for epoch in range(args.epochs + 1):
         if epoch:
             for index in torch.randperm(len(train)).tolist():
@@ -160,18 +168,35 @@ def main():
                 loss(dpd, train[index:index + 1]).backward()
                 optimizer.step()
         with torch.no_grad():
-            score = float(10 * torch.log10(loss(dpd, val)))
+            val_prediction = pa(protect_zero(predict(dpd, val)))
+            target = val * gain
+            score = float(10 * torch.log10((val_prediction - target).square().mean() / target.square().mean()))
         if not np.isfinite(score):
             raise ValueError('Nonfinite validation NMSE')
         history.append(score)
-        if score < best:
-            best, best_epoch = score, epoch
+        rank = (score,)
+        if limits:
+            left, right = metrics.ACLR(val_prediction.numpy(), fs=spec['input_signal_fs'],
+                                       nperseg=segment, bw_main_ch=spec['bw_main_ch'],
+                                       n_sub_ch=spec['n_sub_ch'])
+            values = (score, float(left), float(right))
+            if not np.isfinite(values).all():
+                raise ValueError('Nonfinite validation metric')
+            gaps = [max(0.0, value - limit) for value, limit in zip(values, limits)]
+            rank = (max(gaps), sum(gaps), score)
+            row = dict(epoch=epoch, nmse=score, aclr_l=values[1], aclr_r=values[2], passed=not any(gaps))
+            validation.append(row)
+            print(json.dumps(row), flush=True)
+        if (epoch or not limits or not args.epochs) and rank < best:
+            best, best_epoch = rank, epoch
             best_state = copy.deepcopy(dpd.state_dict())
+        if args.save_epochs:
+            torch.save(dpd.state_dict(), out / 'epochs' / f'{epoch:03d}.pt')
         print(f'epoch={epoch} val_nmse_db={score:.5f}', flush=True)
         if args.early_stop and epoch - best_epoch >= 5:
             break
 
-    out.mkdir(parents=True)
+    out.mkdir(parents=True, exist_ok=args.save_epochs)
     dpd.load_state_dict(best_state)
     torch.save(best_state, out / 'dpd.pt')
     for name, model in [('baseline', baseline), ('candidate', dpd)]:
@@ -188,6 +213,9 @@ def main():
                    best_epoch=best_epoch, validation_nmse_db=history, seed=4574,
                    parameter_qat=args.qat,
                    initialization='scratch' if args.scratch else str(init_dpd or 'pretrained'))
+    if limits:
+        summary.update(validation_limits=dict(zip(('nmse', 'aclr_l', 'aclr_r'), limits)),
+                       validation=validation)
     (out / 'validation.json').write_text(json.dumps(summary, indent=2), encoding='utf-8')
     print(report.stdout)
 

@@ -1,0 +1,2 @@
+﻿file                                              T     NMSE      EVM   ACPR_L   ACPR_R   ? vs first
+v52scratch157qat_out.txt                       7680   -43.85   -47.23   -50.40   -47.71   NMSE+0.00  ACPR_L+0.00  ACPR_R+0.00

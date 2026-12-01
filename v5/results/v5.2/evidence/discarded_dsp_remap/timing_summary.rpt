@@ -1,0 +1,486 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2024.1 (win64) Build 5076996 Wed May 22 18:37:14 MDT 2024
+| Date              : Tue Dec  1 23:53:59 2026
+| Host              : DESKTOP-TCLI4QB running 64-bit major release  (build 9200)
+| Command           : report_timing_summary -file C:/Project/PBL_DPD_2026_BTeam/v5/prj_v52_dsp_remap/routed/timing_summary.rpt
+| Design            : ResGRU
+| Device            : xczu7ev-ffvc1156
+| Speed File        : -2  PRODUCTION 1.30 05-15-2022
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (5930)
+6. checking no_output_delay (174)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (5930)
+---------------------------------
+ There are 5930 input ports with no input delay specified. (HIGH)
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (174)
+---------------------------------
+ There are 174 ports with no output delay specified. (HIGH)
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+     -0.533     -103.168                    526                32512        0.039        0.000                      0                32512        6.958        0.000                       0                 18663  
+
+
+Timing constraints are not met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock   Waveform(ns)       Period(ns)      Frequency(MHz)
+-----   ------------       ----------      --------------
+ap_clk  {0.000 7.500}      15.000          66.667          
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+ap_clk             -0.533     -103.168                    526                32512        0.039        0.000                      0                32512        6.958        0.000                       0                 18663  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  ap_clk
+  To Clock:  ap_clk
+
+Setup :          526  Failing Endpoints,  Worst Slack       -0.533ns,  Total Violation     -103.168ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.039ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        6.958ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (VIOLATED) :        -0.533ns  (required time - arrival time)
+  Source:                 Loop_LOOP_T_proc_U0/ap_enable_reg_pp0_iter4_reg/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@7.500ns period=15.000ns})
+  Destination:            Loop_LOOP_T_proc_U0/select_ln287_35_reg_115524_reg[13]/CE
+                            (rising edge-triggered cell FDSE clocked by ap_clk  {rise@0.000ns fall@7.500ns period=15.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            15.000ns  (ap_clk rise@15.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        15.428ns  (logic 6.893ns (44.680%)  route 8.535ns (55.320%))
+  Logic Levels:           56  (CARRY8=17 DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT2=6 LUT3=3 LUT4=4 LUT5=7 LUT6=11 MUXF7=1 MUXF8=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 15.021 - 15.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=18882, unset)        0.030     0.030    Loop_LOOP_T_proc_U0/ap_clk
+    SLICE_X84Y201        FDRE                                         r  Loop_LOOP_T_proc_U0/ap_enable_reg_pp0_iter4_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X84Y201        FDRE (Prop_HFF2_SLICEM_C_Q)
+                                                      0.078     0.108 r  Loop_LOOP_T_proc_U0/ap_enable_reg_pp0_iter4_reg/Q
+                         net (fo=144, routed)         0.250     0.358    Loop_LOOP_T_proc_U0/grp_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s_fu_5870/mul_8ns_7ns_15_1_1_U630/ap_enable_reg_pp0_iter4
+    SLICE_X86Y203        LUT4 (Prop_B6LUT_SLICEM_I1_O)
+                                                      0.052     0.410 r  Loop_LOOP_T_proc_U0/grp_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s_fu_5870/mul_8ns_7ns_15_1_1_U630/g0_b0__2_i_3/O
+                         net (fo=63, routed)          0.346     0.756    Loop_LOOP_T_proc_U0/grp_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s_fu_5870/mul_8ns_7ns_15_1_1_U630/ap_CS_fsm_reg[1]_1
+    SLICE_X87Y199        LUT6 (Prop_C6LUT_SLICEL_I2_O)
+                                                      0.146     0.902 r  Loop_LOOP_T_proc_U0/grp_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s_fu_5870/mul_8ns_7ns_15_1_1_U630/g1_b15__2/O
+                         net (fo=1, routed)           0.010     0.912    Loop_LOOP_T_proc_U0/grp_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s_fu_5870/mul_8ns_7ns_15_1_1_U630_n_40
+    SLICE_X87Y199        MUXF7 (Prop_F7MUX_CD_SLICEL_I1_O)
+                                                      0.057     0.969 r  Loop_LOOP_T_proc_U0/grp_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s_fu_5870/tmp_product__0_carry_i_33/O
+                         net (fo=1, routed)           0.000     0.969    Loop_LOOP_T_proc_U0/grp_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s_fu_5870/tmp_product__0_carry_i_33_n_15
+    SLICE_X87Y199        MUXF8 (Prop_F8MUX_BOT_SLICEL_I0_O)
+                                                      0.026     0.995 r  Loop_LOOP_T_proc_U0/grp_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s_fu_5870/tmp_product__0_carry_i_25/O
+                         net (fo=15, routed)          0.236     1.231    Loop_LOOP_T_proc_U0/grp_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s_fu_5870/mul_8ns_7ns_15_1_1_U630/din0[2]
+    SLICE_X88Y202        LUT6 (Prop_G6LUT_SLICEM_I3_O)
+                                                      0.150     1.381 r  Loop_LOOP_T_proc_U0/grp_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s_fu_5870/mul_8ns_7ns_15_1_1_U630/tmp_product__29_carry_i_5__8/O
+                         net (fo=2, routed)           0.216     1.597    Loop_LOOP_T_proc_U0/grp_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s_fu_5870/mul_8ns_7ns_15_1_1_U630/tmp_product__29_carry_i_5__8_n_15
+    SLICE_X89Y200        LUT5 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.051     1.648 r  Loop_LOOP_T_proc_U0/grp_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s_fu_5870/mul_8ns_7ns_15_1_1_U630/tmp_product__29_carry_i_12__7/O
+                         net (fo=1, routed)           0.025     1.673    Loop_LOOP_T_proc_U0/grp_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s_fu_5870/mul_8ns_7ns_15_1_1_U630/tmp_product__29_carry_i_12__7_n_15
+    SLICE_X89Y200        CARRY8 (Prop_CARRY8_SLICEM_S[3]_O[4])
+                                                      0.149     1.822 r  Loop_LOOP_T_proc_U0/grp_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s_fu_5870/mul_8ns_7ns_15_1_1_U630/tmp_product__29_carry/O[4]
+                         net (fo=3, routed)           0.221     2.043    Loop_LOOP_T_proc_U0/grp_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s_fu_5870/mul_8ns_7ns_15_1_1_U630/tmp_product__29_carry_n_26
+    SLICE_X90Y198        LUT4 (Prop_C6LUT_SLICEL_I1_O)
+                                                      0.123     2.166 r  Loop_LOOP_T_proc_U0/grp_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s_fu_5870/mul_8ns_7ns_15_1_1_U630/tmp_product__61_carry_i_3__8/O
+                         net (fo=2, routed)           0.150     2.316    Loop_LOOP_T_proc_U0/grp_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s_fu_5870/mul_8ns_7ns_15_1_1_U630/tmp_product__61_carry_i_3__8_n_15
+    SLICE_X90Y199        LUT5 (Prop_F6LUT_SLICEL_I0_O)
+                                                      0.049     2.365 r  Loop_LOOP_T_proc_U0/grp_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s_fu_5870/mul_8ns_7ns_15_1_1_U630/tmp_product__61_carry_i_7__8/O
+                         net (fo=1, routed)           0.011     2.376    Loop_LOOP_T_proc_U0/grp_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s_fu_5870/mul_8ns_7ns_15_1_1_U630/tmp_product__61_carry_i_7__8_n_15
+    SLICE_X90Y199        CARRY8 (Prop_CARRY8_SLICEL_S[5]_O[6])
+                                                      0.127     2.503 r  Loop_LOOP_T_proc_U0/grp_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s_fu_5870/mul_8ns_7ns_15_1_1_U630/tmp_product__61_carry/O[6]
+                         net (fo=3, routed)           0.241     2.744    Loop_LOOP_T_proc_U0/grp_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s_fu_5870/mul_8ns_7ns_15_1_1_U630/product_fu_2152_p1[9]
+    SLICE_X91Y198        LUT6 (Prop_D6LUT_SLICEL_I1_O)
+                                                      0.146     2.890 r  Loop_LOOP_T_proc_U0/grp_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s_fu_5870/mul_8ns_7ns_15_1_1_U630/ap_return_carry_i_12/O
+                         net (fo=1, routed)           0.009     2.899    Loop_LOOP_T_proc_U0/grp_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s_fu_5870/mul_8ns_7ns_15_1_1_U630_n_22
+    SLICE_X91Y198        CARRY8 (Prop_CARRY8_SLICEL_S[3]_O[3])
+                                                      0.054     2.953 f  Loop_LOOP_T_proc_U0/grp_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s_fu_5870/ap_return_carry/O[3]
+                         net (fo=7, routed)           0.266     3.219    Loop_LOOP_T_proc_U0/grp_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s_fu_5870/grp_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s_fu_5870_ap_return[3]
+    SLICE_X94Y198        LUT5 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.148     3.367 r  Loop_LOOP_T_proc_U0/grp_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s_fu_5870/ad__14_i_10/O
+                         net (fo=3, routed)           0.092     3.459    Loop_LOOP_T_proc_U0/grp_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s_fu_5870/ad__14_i_10_n_15
+    SLICE_X95Y198        LUT2 (Prop_E6LUT_SLICEL_I0_O)
+                                                      0.051     3.510 r  Loop_LOOP_T_proc_U0/grp_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s_fu_5870/ad__14_i_9/O
+                         net (fo=9, routed)           0.157     3.666    Loop_LOOP_T_proc_U0/grp_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s_fu_5870/ad__14_i_9_n_15
+    SLICE_X95Y196        LUT4 (Prop_H6LUT_SLICEL_I3_O)
+                                                      0.090     3.756 r  Loop_LOOP_T_proc_U0/grp_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s_fu_5870/ad__14_i_1/O
+                         net (fo=1, routed)           0.010     3.766    Loop_LOOP_T_proc_U0/am_submul_15s_15s_12ns_28_1_1_U809/ResGRU_am_submul_15s_15s_12ns_28_1_1_DSP48_0_U/S[7]
+    SLICE_X95Y196        CARRY8 (Prop_CARRY8_SLICEL_S[7]_CO[7])
+                                                      0.115     3.881 r  Loop_LOOP_T_proc_U0/am_submul_15s_15s_12ns_28_1_1_U809/ResGRU_am_submul_15s_15s_12ns_28_1_1_DSP48_0_U/ad__14/CO[7]
+                         net (fo=1, routed)           0.026     3.907    Loop_LOOP_T_proc_U0/am_submul_15s_15s_12ns_28_1_1_U809/ResGRU_am_submul_15s_15s_12ns_28_1_1_DSP48_0_U/ad__14_n_15
+    SLICE_X95Y197        CARRY8 (Prop_CARRY8_SLICEL_CI_O[1])
+                                                      0.076     3.983 r  Loop_LOOP_T_proc_U0/am_submul_15s_15s_12ns_28_1_1_U809/ResGRU_am_submul_15s_15s_12ns_28_1_1_DSP48_0_U/ad__15/O[1]
+                         net (fo=24, routed)          0.267     4.250    Loop_LOOP_T_proc_U0/am_submul_15s_15s_12ns_28_1_1_U809/ResGRU_am_submul_15s_15s_12ns_28_1_1_DSP48_0_U/ad0_out__0[9]
+    SLICE_X96Y195        LUT2 (Prop_A6LUT_SLICEM_I0_O)
+                                                      0.125     4.375 r  Loop_LOOP_T_proc_U0/am_submul_15s_15s_12ns_28_1_1_U809/ResGRU_am_submul_15s_15s_12ns_28_1_1_DSP48_0_U/m__139_i_22/O
+                         net (fo=1, routed)           0.283     4.658    Loop_LOOP_T_proc_U0/am_submul_15s_15s_12ns_28_1_1_U809/ResGRU_am_submul_15s_15s_12ns_28_1_1_DSP48_0_U/m__139_i_22_n_15
+    SLICE_X96Y193        LUT6 (Prop_C6LUT_SLICEM_I3_O)
+                                                      0.098     4.756 r  Loop_LOOP_T_proc_U0/am_submul_15s_15s_12ns_28_1_1_U809/ResGRU_am_submul_15s_15s_12ns_28_1_1_DSP48_0_U/m__139_i_14/O
+                         net (fo=1, routed)           0.021     4.777    Loop_LOOP_T_proc_U0/am_submul_15s_15s_12ns_28_1_1_U809/ResGRU_am_submul_15s_15s_12ns_28_1_1_DSP48_0_U/m__139_i_14_n_15
+    SLICE_X96Y193        CARRY8 (Prop_CARRY8_SLICEM_S[2]_O[5])
+                                                      0.200     4.977 r  Loop_LOOP_T_proc_U0/am_submul_15s_15s_12ns_28_1_1_U809/ResGRU_am_submul_15s_15s_12ns_28_1_1_DSP48_0_U/m__139/O[5]
+                         net (fo=1, routed)           0.345     5.322    Loop_LOOP_T_proc_U0/am_submul_15s_15s_12ns_28_1_1_U809/ResGRU_am_submul_15s_15s_12ns_28_1_1_DSP48_0_U/m__139_n_25
+    SLICE_X95Y193        CARRY8 (Prop_CARRY8_SLICEL_S[5]_CO[7])
+                                                      0.155     5.477 r  Loop_LOOP_T_proc_U0/am_submul_15s_15s_12ns_28_1_1_U809/ResGRU_am_submul_15s_15s_12ns_28_1_1_DSP48_0_U/m__155/CO[7]
+                         net (fo=1, routed)           0.026     5.503    Loop_LOOP_T_proc_U0/am_submul_15s_15s_12ns_28_1_1_U809/ResGRU_am_submul_15s_15s_12ns_28_1_1_DSP48_0_U/m__155_n_15
+    SLICE_X95Y194        CARRY8 (Prop_CARRY8_SLICEL_CI_O[1])
+                                                      0.076     5.579 r  Loop_LOOP_T_proc_U0/am_submul_15s_15s_12ns_28_1_1_U809/ResGRU_am_submul_15s_15s_12ns_28_1_1_DSP48_0_U/m__156/O[1]
+                         net (fo=2, routed)           0.179     5.758    Loop_LOOP_T_proc_U0/am_submul_15s_15s_12ns_28_1_1_U809/ResGRU_am_submul_15s_15s_12ns_28_1_1_DSP48_0_U/m__156_n_29
+    SLICE_X96Y195        LUT3 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.123     5.881 r  Loop_LOOP_T_proc_U0/am_submul_15s_15s_12ns_28_1_1_U809/ResGRU_am_submul_15s_15s_12ns_28_1_1_DSP48_0_U/m__160_i_22/O
+                         net (fo=2, routed)           0.419     6.300    Loop_LOOP_T_proc_U0/am_submul_15s_15s_12ns_28_1_1_U809/ResGRU_am_submul_15s_15s_12ns_28_1_1_DSP48_0_U/m__160_i_22_n_15
+    SLICE_X94Y192        LUT6 (Prop_B6LUT_SLICEM_I2_O)
+                                                      0.149     6.449 r  Loop_LOOP_T_proc_U0/am_submul_15s_15s_12ns_28_1_1_U809/ResGRU_am_submul_15s_15s_12ns_28_1_1_DSP48_0_U/m__160_i_15/O
+                         net (fo=1, routed)           0.016     6.465    Loop_LOOP_T_proc_U0/am_submul_15s_15s_12ns_28_1_1_U809/ResGRU_am_submul_15s_15s_12ns_28_1_1_DSP48_0_U/m__160_i_15_n_15
+    SLICE_X94Y192        CARRY8 (Prop_CARRY8_SLICEM_S[1]_O[4])
+                                                      0.204     6.669 r  Loop_LOOP_T_proc_U0/am_submul_15s_15s_12ns_28_1_1_U809/ResGRU_am_submul_15s_15s_12ns_28_1_1_DSP48_0_U/m__160/O[4]
+                         net (fo=2, routed)           0.330     7.000    Loop_LOOP_T_proc_U0/am_submul_15s_15s_12ns_28_1_1_U809/ResGRU_am_submul_15s_15s_12ns_28_1_1_DSP48_0_U/m__160_n_26
+    SLICE_X93Y191        CARRY8 (Prop_CARRY8_SLICEM_DI[4]_O[5])
+                                                      0.084     7.084 f  Loop_LOOP_T_proc_U0/am_submul_15s_15s_12ns_28_1_1_U809/ResGRU_am_submul_15s_15s_12ns_28_1_1_DSP48_0_U/h_state_reg_115129_reg[10]_i_2/O[5]
+                         net (fo=2, routed)           0.249     7.333    Loop_LOOP_T_proc_U0/am_submul_15s_15s_12ns_28_1_1_U809/ResGRU_am_submul_15s_15s_12ns_28_1_1_DSP48_0_U/trunc_ln296_1_fu_51109_p4[9]
+    SLICE_X92Y191        LUT6 (Prop_F6LUT_SLICEL_I5_O)
+                                                      0.049     7.382 r  Loop_LOOP_T_proc_U0/am_submul_15s_15s_12ns_28_1_1_U809/ResGRU_am_submul_15s_15s_12ns_28_1_1_DSP48_0_U/h_state_reg_115129[10]_i_3/O
+                         net (fo=5, routed)           0.158     7.540    Loop_LOOP_T_proc_U0/am_submul_15s_15s_12ns_28_1_1_U809/ResGRU_am_submul_15s_15s_12ns_28_1_1_DSP48_0_U/h_state_reg_115129[10]_i_3_n_15
+    SLICE_X92Y194        LUT3 (Prop_A6LUT_SLICEL_I1_O)
+                                                      0.090     7.630 r  Loop_LOOP_T_proc_U0/am_submul_15s_15s_12ns_28_1_1_U809/ResGRU_am_submul_15s_15s_12ns_28_1_1_DSP48_0_U/h_state_reg_115129[12]_i_3/O
+                         net (fo=5, routed)           0.124     7.754    Loop_LOOP_T_proc_U0/am_submul_15s_15s_12ns_28_1_1_U809/ResGRU_am_submul_15s_15s_12ns_28_1_1_DSP48_0_U/h_state_reg_115129[12]_i_3_n_15
+    SLICE_X93Y193        LUT5 (Prop_G6LUT_SLICEM_I3_O)
+                                                      0.123     7.877 f  Loop_LOOP_T_proc_U0/am_submul_15s_15s_12ns_28_1_1_U809/ResGRU_am_submul_15s_15s_12ns_28_1_1_DSP48_0_U/h_state_reg_115129[12]_i_1/O
+                         net (fo=2, routed)           0.054     7.931    Loop_LOOP_T_proc_U0/am_submul_15s_15s_12ns_28_1_1_U814/ResGRU_am_submul_15s_15s_12ns_28_1_1_DSP48_0_U/D[11]
+    SLICE_X93Y193        LUT6 (Prop_B6LUT_SLICEM_I5_O)
+                                                      0.125     8.056 f  Loop_LOOP_T_proc_U0/am_submul_15s_15s_12ns_28_1_1_U814/ResGRU_am_submul_15s_15s_12ns_28_1_1_DSP48_0_U/tmp_product_i_17__34/O
+                         net (fo=10, routed)          0.366     8.421    Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_0_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5273/mul_15s_14s_29_1_1_U534/tmp_product/A[12]
+    DSP48E2_X12Y75       DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_A[12]_A2_DATA[12])
+                                                      0.192     8.613 r  Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_0_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5273/mul_15s_14s_29_1_1_U534/tmp_product/DSP_A_B_DATA_INST/A2_DATA[12]
+                         net (fo=1, routed)           0.000     8.613    Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_0_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5273/mul_15s_14s_29_1_1_U534/tmp_product/DSP_A_B_DATA.A2_DATA<12>
+    DSP48E2_X12Y75       DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_A2_DATA[12]_A2A1[12])
+                                                      0.076     8.689 r  Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_0_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5273/mul_15s_14s_29_1_1_U534/tmp_product/DSP_PREADD_DATA_INST/A2A1[12]
+                         net (fo=1, routed)           0.000     8.689    Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_0_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5273/mul_15s_14s_29_1_1_U534/tmp_product/DSP_PREADD_DATA.A2A1<12>
+    DSP48E2_X12Y75       DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_A2A1[12]_V[12])
+                                                      0.507     9.196 f  Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_0_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5273/mul_15s_14s_29_1_1_U534/tmp_product/DSP_MULTIPLIER_INST/V[12]
+                         net (fo=1, routed)           0.000     9.196    Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_0_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5273/mul_15s_14s_29_1_1_U534/tmp_product/DSP_MULTIPLIER.V<12>
+    DSP48E2_X12Y75       DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[12]_V_DATA[12])
+                                                      0.046     9.242 r  Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_0_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5273/mul_15s_14s_29_1_1_U534/tmp_product/DSP_M_DATA_INST/V_DATA[12]
+                         net (fo=1, routed)           0.000     9.242    Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_0_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5273/mul_15s_14s_29_1_1_U534/tmp_product/DSP_M_DATA.V_DATA<12>
+    DSP48E2_X12Y75       DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[12]_ALU_OUT[12])
+                                                      0.571     9.813 f  Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_0_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5273/mul_15s_14s_29_1_1_U534/tmp_product/DSP_ALU_INST/ALU_OUT[12]
+                         net (fo=1, routed)           0.000     9.813    Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_0_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5273/mul_15s_14s_29_1_1_U534/tmp_product/DSP_ALU.ALU_OUT<12>
+    DSP48E2_X12Y75       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[12]_P[12])
+                                                      0.109     9.922 r  Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_0_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5273/mul_15s_14s_29_1_1_U534/tmp_product/DSP_OUTPUT_INST/P[12]
+                         net (fo=1, routed)           0.366    10.288    Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_0_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5273/mul_15s_14s_29_1_1_U534/grp_fu_13004_p4[5]
+    SLICE_X91Y185        CARRY8 (Prop_CARRY8_SLICEL_S[5]_O[6])
+                                                      0.127    10.415 r  Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_0_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5273/mul_15s_14s_29_1_1_U534/select_ln287_35_reg_115524_reg[1]_i_189/O[6]
+                         net (fo=1, routed)           0.384    10.799    Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_1_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5321/mul_15s_14s_29_1_1_U537/sext_ln57_16_fu_44078_p1[6]
+    SLICE_X82Y178        LUT2 (Prop_G6LUT_SLICEL_I1_O)
+                                                      0.097    10.896 r  Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_1_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5321/mul_15s_14s_29_1_1_U537/select_ln287_35_reg_115524[1]_i_171/O
+                         net (fo=1, routed)           0.008    10.904    Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_1_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5321/mul_15s_14s_29_1_1_U537/select_ln287_35_reg_115524[1]_i_171_n_15
+    SLICE_X82Y178        CARRY8 (Prop_CARRY8_SLICEL_S[6]_CO[7])
+                                                      0.115    11.019 r  Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_1_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5321/mul_15s_14s_29_1_1_U537/select_ln287_35_reg_115524_reg[1]_i_130/CO[7]
+                         net (fo=1, routed)           0.026    11.045    Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_1_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5321/mul_15s_14s_29_1_1_U537/select_ln287_35_reg_115524_reg[1]_i_130_n_15
+    SLICE_X82Y179        CARRY8 (Prop_CARRY8_SLICEL_CI_O[0])
+                                                      0.056    11.101 r  Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_1_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5321/mul_15s_14s_29_1_1_U537/select_ln287_35_reg_115524_reg[1]_i_119/O[0]
+                         net (fo=2, routed)           0.177    11.278    Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_2_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5369/mul_15s_14s_29_1_1_U540/sext_ln57_33_fu_44088_p1[8]
+    SLICE_X80Y179        LUT3 (Prop_A5LUT_SLICEL_I2_O)
+                                                      0.138    11.416 r  Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_2_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5369/mul_15s_14s_29_1_1_U540/select_ln287_35_reg_115524[1]_i_109/O
+                         net (fo=2, routed)           0.427    11.843    Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_2_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5369/mul_15s_14s_29_1_1_U540/select_ln287_35_reg_115524[1]_i_109_n_15
+    SLICE_X80Y179        LUT4 (Prop_B6LUT_SLICEL_I3_O)
+                                                      0.051    11.894 r  Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_2_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5369/mul_15s_14s_29_1_1_U540/select_ln287_35_reg_115524[1]_i_117/O
+                         net (fo=1, routed)           0.009    11.903    Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_2_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5369/mul_15s_14s_29_1_1_U540/select_ln287_35_reg_115524[1]_i_117_n_15
+    SLICE_X80Y179        CARRY8 (Prop_CARRY8_SLICEL_S[1]_O[4])
+                                                      0.200    12.103 r  Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_2_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5369/mul_15s_14s_29_1_1_U540/select_ln287_35_reg_115524_reg[1]_i_56/O[4]
+                         net (fo=2, routed)           0.316    12.419    Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_2_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5369/mul_15s_14s_29_1_1_U540/select_ln287_35_reg_115524_reg[1]_i_56_n_26
+    SLICE_X79Y180        LUT2 (Prop_E6LUT_SLICEM_I0_O)
+                                                      0.091    12.510 r  Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_2_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5369/mul_15s_14s_29_1_1_U540/select_ln287_35_reg_115524[1]_i_60/O
+                         net (fo=1, routed)           0.014    12.524    Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_2_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5369/mul_15s_14s_29_1_1_U540/select_ln287_35_reg_115524[1]_i_60_n_15
+    SLICE_X79Y180        CARRY8 (Prop_CARRY8_SLICEM_S[4]_CO[7])
+                                                      0.156    12.680 r  Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_2_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5369/mul_15s_14s_29_1_1_U540/select_ln287_35_reg_115524_reg[1]_i_21/CO[7]
+                         net (fo=1, routed)           0.026    12.706    Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_2_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5369/mul_15s_14s_29_1_1_U540/select_ln287_35_reg_115524_reg[1]_i_21_n_15
+    SLICE_X79Y181        CARRY8 (Prop_CARRY8_SLICEM_CI_O[3])
+                                                      0.082    12.788 r  Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_2_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5369/mul_15s_14s_29_1_1_U540/select_ln287_35_reg_115524_reg[1]_i_10/O[3]
+                         net (fo=23, routed)          0.331    13.119    Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_2_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5369/mul_15s_14s_29_1_1_U540/acc_221_fu_44226_p2[19]
+    SLICE_X78Y175        LUT5 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.123    13.242 f  Loop_LOOP_T_proc_U0/grp_Recurrent_Term_Product_1_2_ap_fixed_ap_fixed_14_4_0_0_0_s_fu_5369/mul_15s_14s_29_1_1_U540/select_ln287_15_reg_115249[6]_i_22/O
+                         net (fo=4, routed)           0.088    13.330    Loop_LOOP_T_proc_U0/mul_15s_29s_29_1_1_U686/select_ln287_35_reg_115524_reg[5]_i_3_0
+    SLICE_X78Y174        LUT5 (Prop_D6LUT_SLICEM_I4_O)
+                                                      0.051    13.381 r  Loop_LOOP_T_proc_U0/mul_15s_29s_29_1_1_U686/select_ln287_35_reg_115524[5]_i_7/O
+                         net (fo=2, routed)           0.222    13.603    Loop_LOOP_T_proc_U0/mul_15s_29s_29_1_1_U686/select_ln287_35_reg_115524[5]_i_7_n_15
+    SLICE_X79Y169        LUT6 (Prop_E6LUT_SLICEM_I3_O)
+                                                      0.124    13.727 r  Loop_LOOP_T_proc_U0/mul_15s_29s_29_1_1_U686/select_ln287_35_reg_115524[5]_i_14/O
+                         net (fo=1, routed)           0.014    13.741    Loop_LOOP_T_proc_U0/mul_15s_29s_29_1_1_U686/select_ln287_35_reg_115524[5]_i_14_n_15
+    SLICE_X79Y169        CARRY8 (Prop_CARRY8_SLICEM_S[4]_O[4])
+                                                      0.063    13.804 r  Loop_LOOP_T_proc_U0/mul_15s_29s_29_1_1_U686/select_ln287_35_reg_115524_reg[5]_i_3/O[4]
+                         net (fo=2, routed)           0.151    13.955    Loop_LOOP_T_proc_U0/mul_15s_29s_29_1_1_U686/trunc_ln287_6_fu_75158_p4__0[1]
+    SLICE_X79Y167        LUT5 (Prop_A6LUT_SLICEM_I4_O)
+                                                      0.150    14.105 f  Loop_LOOP_T_proc_U0/mul_15s_29s_29_1_1_U686/select_ln287_35_reg_115524[5]_i_2/O
+                         net (fo=6, routed)           0.185    14.290    Loop_LOOP_T_proc_U0/mul_15s_29s_29_1_1_U686/select_ln287_35_reg_115524[5]_i_2_n_15
+    SLICE_X79Y167        LUT6 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.098    14.388 f  Loop_LOOP_T_proc_U0/mul_15s_29s_29_1_1_U686/select_ln287_35_reg_115524[10]_i_2/O
+                         net (fo=6, routed)           0.100    14.489    Loop_LOOP_T_proc_U0/mul_15s_29s_29_1_1_U686/select_ln287_35_reg_115524[10]_i_2_n_15
+    SLICE_X79Y167        LUT6 (Prop_G6LUT_SLICEM_I2_O)
+                                                      0.090    14.579 f  Loop_LOOP_T_proc_U0/mul_15s_29s_29_1_1_U686/select_ln287_35_reg_115524[12]_i_2/O
+                         net (fo=2, routed)           0.048    14.627    Loop_LOOP_T_proc_U0/mul_15s_29s_29_1_1_U686/select_ln287_35_reg_115524[12]_i_2_n_15
+    SLICE_X79Y167        LUT2 (Prop_H6LUT_SLICEM_I1_O)
+                                                      0.053    14.680 r  Loop_LOOP_T_proc_U0/mul_15s_29s_29_1_1_U686/select_ln287_35_reg_115524[14]_i_5/O
+                         net (fo=4, routed)           0.116    14.796    Loop_LOOP_T_proc_U0/mul_15s_29s_29_1_1_U686/select_ln287_35_reg_115524[14]_i_5_n_15
+    SLICE_X79Y166        LUT6 (Prop_F6LUT_SLICEM_I3_O)
+                                                      0.148    14.944 r  Loop_LOOP_T_proc_U0/mul_15s_29s_29_1_1_U686/select_ln287_35_reg_115524[14]_i_6/O
+                         net (fo=16, routed)          0.108    15.052    Loop_LOOP_T_proc_U0/mul_15s_29s_29_1_1_U686/select_ln287_35_reg_115524[14]_i_6_n_15
+    SLICE_X79Y165        LUT2 (Prop_H6LUT_SLICEM_I1_O)
+                                                      0.090    15.142 r  Loop_LOOP_T_proc_U0/mul_15s_29s_29_1_1_U686/select_ln287_35_reg_115524[14]_i_2/O
+                         net (fo=15, routed)          0.315    15.458    Loop_LOOP_T_proc_U0/mul_15s_29s_29_1_1_U686_n_70
+    SLICE_X79Y167        FDSE                                         r  Loop_LOOP_T_proc_U0/select_ln287_35_reg_115524_reg[13]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    15.000    15.000 r  
+                                                      0.000    15.000 r  ap_clk (IN)
+                         net (fo=18882, unset)        0.021    15.021    Loop_LOOP_T_proc_U0/ap_clk
+    SLICE_X79Y167        FDSE                                         r  Loop_LOOP_T_proc_U0/select_ln287_35_reg_115524_reg[13]/C
+                         clock pessimism              0.000    15.021    
+                         clock uncertainty           -0.035    14.986    
+    SLICE_X79Y167        FDSE (Setup_DFF_SLICEM_C_CE)
+                                                     -0.061    14.925    Loop_LOOP_T_proc_U0/select_ln287_35_reg_115524_reg[13]
+  -------------------------------------------------------------------
+                         required time                         14.925    
+                         arrival time                         -15.458    
+  -------------------------------------------------------------------
+                         slack                                 -0.533    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.039ns  (arrival time - required time)
+  Source:                 Loop_LOOP_T_proc_U0/t27_fu_1486_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@7.500ns period=15.000ns})
+  Destination:            Loop_LOOP_T_proc_U0/t27_fu_1486_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@7.500ns period=15.000ns})
+  Path Group:             ap_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (ap_clk rise@0.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        0.092ns  (logic 0.060ns (65.325%)  route 0.032ns (34.675%))
+  Logic Levels:           1  (LUT5=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.018ns
+    Source Clock Delay      (SCD):    0.012ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=18882, unset)        0.012     0.012    Loop_LOOP_T_proc_U0/ap_clk
+    SLICE_X103Y259       FDRE                                         r  Loop_LOOP_T_proc_U0/t27_fu_1486_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X103Y259       FDRE (Prop_BFF_SLICEL_C_Q)
+                                                      0.039     0.051 r  Loop_LOOP_T_proc_U0/t27_fu_1486_reg[2]/Q
+                         net (fo=6, routed)           0.025     0.076    Loop_LOOP_T_proc_U0/flow_control_loop_delay_pipe_U/Q[2]
+    SLICE_X103Y259       LUT5 (Prop_B5LUT_SLICEL_I4_O)
+                                                      0.021     0.097 r  Loop_LOOP_T_proc_U0/flow_control_loop_delay_pipe_U/t27_fu_1486[3]_i_1/O
+                         net (fo=1, routed)           0.007     0.104    Loop_LOOP_T_proc_U0/t_fu_15356_p2[3]
+    SLICE_X103Y259       FDRE                                         r  Loop_LOOP_T_proc_U0/t27_fu_1486_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=18882, unset)        0.018     0.018    Loop_LOOP_T_proc_U0/ap_clk
+    SLICE_X103Y259       FDRE                                         r  Loop_LOOP_T_proc_U0/t27_fu_1486_reg[3]/C
+                         clock pessimism              0.000     0.018    
+    SLICE_X103Y259       FDRE (Hold_BFF2_SLICEL_C_D)
+                                                      0.047     0.065    Loop_LOOP_T_proc_U0/t27_fu_1486_reg[3]
+  -------------------------------------------------------------------
+                         required time                         -0.065    
+                         arrival time                           0.104    
+  -------------------------------------------------------------------
+                         slack                                  0.039    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         ap_clk
+Waveform(ns):       { 0.000 7.500 }
+Period(ns):         15.000
+Sources:            { ap_clk }
+
+Check Type        Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location      Pin
+Min Period        n/a     RAMB36E2/CLKARDCLK  n/a            1.355         15.000      13.645     RAMB36_X2Y48  Loop_LOOP_T_proc_U0/fex_inverse_rom_U/q0_reg_0/CLKARDCLK
+Low Pulse Width   Slow    RAMB36E2/CLKARDCLK  n/a            0.542         7.500       6.958      RAMB36_X2Y48  Loop_LOOP_T_proc_U0/fex_inverse_rom_U/q0_reg_0/CLKARDCLK
+High Pulse Width  Slow    RAMB36E2/CLKARDCLK  n/a            0.542         7.500       6.958      RAMB36_X2Y48  Loop_LOOP_T_proc_U0/fex_inverse_rom_U/q0_reg_0/CLKARDCLK
+
+
+
