@@ -1,0 +1,96 @@
+{
+  "version": "v5",
+  "status": "USER_FIXED_FINAL",
+  "canonical_path": "package/v5",
+  "previous_version": "v4.7",
+  "origin_experiment": "E55_e49_mac_share",
+  "origin_candidate": "share9_add_fabric48",
+  "origin_recovery": "recovery_20261130_postroute/fabric48_route_only",
+  "user_fixed_at": "2026-11-30T16:48:59.510564+09:00",
+  "architecture": "3-layer H5 GRU, reset=update in all layers, external residuals",
+  "active_parameters": 411,
+  "interface_parameters": 591,
+  "weight_checkpoint": "E49 validation-selected float epoch95",
+  "hardware": {
+    "DSP_primitive_count": 198,
+    "WNS_ns": 0.042,
+    "part": "xczu7ev-ffvc1156-2-e",
+    "clock_ns": 15.0,
+    "resources": {
+      "LUT": 29951,
+      "FF": 14415,
+      "DSP": 198,
+      "BRAM_tiles": 7.5,
+      "URAM": 0
+    },
+    "WHS_ns": 0.037,
+    "failing_endpoints": {
+      "setup": 0,
+      "hold": 0,
+      "pulse_width": 0
+    },
+    "unrouted_nets": 0,
+    "routing_errors": 0,
+    "no_clock_registers": 0,
+    "timing_pass": true,
+    "routing_pass": true,
+    "DRC_errors": 0
+  },
+  "accuracy": {
+    "NMSE_dB": -43.84175109863281,
+    "EVM_dB": -46.60674107290991,
+    "ACPR_L_dBc": -50.45882167258625,
+    "ACPR_R_dBc": -48.938267243179645
+  },
+  "physical_part": "xczu7ev-ffvc1156-2-e",
+  "clock_ns": 15,
+  "sample_II": 2,
+  "block_samples": 64,
+  "steady_latency": 144,
+  "steady_interval": 134,
+  "numerical_validation": {
+    "test": {
+      "comparison": {
+        "samples": 7680,
+        "Q12_mismatches": 0,
+        "passed": true
+      },
+      "steady_latency_max": 144,
+      "steady_interval_max": 134,
+      "II": 2,
+      "scope": "Native arithmetic vs archived/transformed RTL, no SDF"
+    },
+    "stress": {
+      "comparison": {
+        "samples": 5120,
+        "Q12_mismatches": 0,
+        "passed": true
+      },
+      "steady_latency_max": 144,
+      "steady_interval_max": 134,
+      "II": 2,
+      "scope": "Native arithmetic vs archived/transformed RTL, no SDF"
+    }
+  },
+  "coefficient_policy": "runtime input, no learned constants embedded",
+  "authoritative_implementation": "rtl/*.v plus lookup data; src is the mathematical C++ reference and does not recreate manual RTL sharing/fabric mapping on its own",
+  "included_optimizations": [
+    "adders mapped to fabric, measured -15 DSP",
+    "9 input products share idle recurrent-MAC phases, -9 DSP",
+    "48 multipliers mapped to fabric, -48 DSP"
+  ],
+  "E54_prelu14_included": false,
+  "E57_QAT_included": false,
+  "board_run_verified": false,
+  "pynq_implementation_verified": false,
+  "historical_v47_preserved": true,
+  "publication_branch": "daeyeon",
+  "documentation_updated_at": "2026-12-02T16:00:59.389959+09:00",
+  "pynq_target_status": {
+    "joint_goal_met": false,
+    "experiments": "E58-E61 completed; timing or sample II failed",
+    "evidence": "reports/pynq_z2/summary.json"
+  },
+  "reproduction_note": "Fresh synthesis requires relative ROM data filenames to resolve from rtl/; wrapper now sets that working directory. Hardware payload is unchanged.",
+  "release_manifest_sha256": "555c17ff53344c5fe602e31a0327cf1f643b1f35a6291a1ceeb5c97f62ffd9d7"
+}

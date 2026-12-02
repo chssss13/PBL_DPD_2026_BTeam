@@ -1,0 +1,7 @@
+# Local reproductions; published evidence lives in reports/ and checkpoints/.
+build/
+__pycache__/
+*.pyc
+*.log
+*.jou
+.Xil/

@@ -1,0 +1,2 @@
+# Preserve every published byte used by SHA256SUMS.json across platforms.
+* -text

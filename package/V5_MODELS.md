@@ -1,4 +1,14 @@
+# 현재 v5 최종본
+
+2026-11-30부터 [v5](v5/README.md), E55 `share9_add_fabric48` / `fabric48_route_only` DSP198 후보가 현재 기준입니다. 사용자 선택으로 고정했으며 과거 배포는 보존합니다. ZU7EV 15ns OOC에서 LUT29,951 / FF14,415 / DSP198 / BRAM7.5, WNS+0.042ns, II2를 확인했습니다. E49 float95 가중치를 사용하며 test NMSE−43.841751dB, ACLR 좌/우−50.458822/−48.938267dBc입니다. 런타임 가중치 입력을 유지합니다.
+
+PYNQ-Z2 E58~E61은 별도 실험이며 타이밍 또는 II가 미달입니다. [타깃별 결과](v5/reports/pynq_z2/summary.json)를 참조합니다.
+
+아래는 보존한 이전 버전 이력입니다.
+
 # v5 배포 모델
+
+2026-11-26에는 **기존 v5.2(E44)를 v4.7 기준본으로 사용**했다. 해당 파일은 [v5.2](v5.2/README.md)에 보존하며 과거 문서·해시는 원래 버전 표기를 유지한다. 현재 [MODEL_BASELINE.json](MODEL_BASELINE.json)과 [V5_BASELINE.json](V5_BASELINE.json)은 모두 E55 최종 v5를 가리킨다. 이전 메타데이터는 `v5/reference/previous_*`에 보존했다. 아래 표는 이전 배포 이력이다.
 
 | 버전 | 모델·자료 | 구현 결과 |
 |---|---|---|

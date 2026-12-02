@@ -1,0 +1,42 @@
+{
+  "profile": "fabric48_route_only",
+  "PnR": {
+    "DSP_primitive_count": 198,
+    "WNS_ns": 0.042,
+    "part": "xczu7ev-ffvc1156-2-e",
+    "clock_ns": 15.0,
+    "resources": {
+      "LUT": 29951,
+      "FF": 14415,
+      "DSP": 198,
+      "BRAM_tiles": 7.5,
+      "URAM": 0
+    },
+    "WHS_ns": 0.037,
+    "failing_endpoints": {
+      "setup": 0,
+      "hold": 0,
+      "pulse_width": 0
+    },
+    "unrouted_nets": 0,
+    "routing_errors": 0,
+    "no_clock_registers": 0,
+    "timing_pass": true,
+    "routing_pass": true,
+    "DRC_errors": 0
+  },
+  "checkpoint_sha256": "7efc77aa58ee38827d7334632723b377e06acc759b73b012ce4149823ac48bd7",
+  "accuracy_evidence": {
+    "scope": "Inherited E49 selected float95; E55 test and stress Q12 exact; not E57 QAT or fresh post-route simulation",
+    "metrics": {
+      "eligible": true,
+      "NMSE_dB": -43.84175109863281,
+      "EVM_dB": -46.60674107290991,
+      "ACLR_L_dBc": -50.45882167258625,
+      "ACLR_R_dBc": -48.938267243179645,
+      "ACLR_AVG_dBc": -49.698544457882946,
+      "max_amplitude": 0.9149106647051254
+    }
+  },
+  "baseline_unchanged": true
+}

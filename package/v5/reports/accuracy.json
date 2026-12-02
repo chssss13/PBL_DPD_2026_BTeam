@@ -1,0 +1,12 @@
+{
+  "scope": "Inherited E49 selected float95; E55 test and stress Q12 exact; not E57 QAT or fresh post-route simulation",
+  "metrics": {
+    "eligible": true,
+    "NMSE_dB": -43.84175109863281,
+    "EVM_dB": -46.60674107290991,
+    "ACLR_L_dBc": -50.45882167258625,
+    "ACLR_R_dBc": -48.938267243179645,
+    "ACLR_AVG_dBc": -49.698544457882946,
+    "max_amplitude": 0.9149106647051254
+  }
+}

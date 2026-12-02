@@ -1,0 +1,59 @@
+{
+  "version": "v4.7",
+  "previous_version": "v5.2",
+  "canonical_path": "package/v4.7",
+  "origin_experiment": "E44_v5_2_shared_write_state",
+  "renamed_at": "2026-11-26T18:33:56.710864+09:00",
+  "scope": "Naming change only; all original release files remain byte-identical",
+  "historical_release_path": "package/v5.2",
+  "archived_readme_and_manifests_keep_original_version": true,
+  "release_manifest_sha256": "273a7f874d8b182da3f332c2305ceef13ff1be539c34f7cbcb87d6be633bbe21",
+  "hardware": {
+    "WNS_ns": 0.091,
+    "clocks": [
+      {
+        "name": "ap_clk",
+        "period_ns": 15.0
+      }
+    ],
+    "resources": {
+      "LUT": 19613,
+      "FF": 18655,
+      "DSP": 347,
+      "BRAM_tiles": 7.5,
+      "URAM": 0
+    },
+    "WHS_ns": 0.019,
+    "failing_endpoints": {
+      "setup": 0,
+      "hold": 0,
+      "pulse_width": 0
+    },
+    "unrouted_nets": 0,
+    "routing_errors": 0,
+    "no_clock_registers": 0,
+    "clock_resources": {
+      "MMCM": 0,
+      "PLL": 0,
+      "BUFGCE": 0,
+      "BUFGCE_DIV": 0,
+      "BUFGCTRL*": 0
+    },
+    "timing_pass": true,
+    "routing_pass": true,
+    "SRL_LUTs": 1759,
+    "CLBs": 5091
+  },
+  "accuracy": {
+    "NMSE_dB": -45.2337760925293,
+    "EVM_dB": -49.032879414488534,
+    "ACPR_L_dBc": -53.24899361352383,
+    "ACPR_R_dBc": -50.11915907776761
+  },
+  "physical_part": "xczu7ev-ffvc1156-2-e",
+  "clock_ns": 15,
+  "sample_II": 2,
+  "block_samples": 64,
+  "steady_latency": 144,
+  "steady_interval": 134
+}

@@ -1,4 +1,18 @@
-# LW-ResGRU DPD 가속기 — PBL 배포 패키지 (v0)
+# LW-ResGRU DPD 가속기 — daeyeon 배포 패키지
+
+## 현재 최종본: v5 / E55 DSP 198
+
+현재 확정 모델과 검증 자료는 **[v5/README.md](v5/README.md)**에 있다. E49의 전층 reset/update 공유 GRU와 float95 가중치를 사용하며, E55의 연산기 공유 및 fabric 매핑으로 DSP 270→198을 달성했다.
+
+- ZU7EV 15 ns OOC: **LUT 29,951 / FF 14,415 / DSP 198 / BRAM 7.5**, WNS **+0.042 ns**.
+- 샘플 II=2, 정상상태 64샘플 호출 간격 134클록, 환산 처리율 31.8408 MSamples/s.
+- Test NMSE **−43.841751 dB**, ACLR 좌/우 **−50.458822 / −48.938267 dBc**. 정확도는 PA 대리 모델 평가값이다.
+- 정식 하드웨어는 **`v5/rtl/`**, 런타임 계수는 `v5/golden/weights/`다. 기존 `src/`의 역사적 개발 소스를 현재 최종본과 혼용하지 않는다.
+- **PYNQ-Z2 15 ns·II=2 동시 달성은 미완료**다. [타깃별 요약](v5/reports/pynq_z2/summary.json)
+
+[기준 메타데이터](MODEL_BASELINE.json) · [기준본 설명](BASELINE.md) · [버전 이력](V5_MODELS.md)
+
+## 아래는 출발점 v0 배포 안내
 
 2026-2학기 PBL "6G 통신을 위한 DPD AI 칩 설계" 학생 배포본입니다. 과제 전체 안내는 `docs/PBL_학생안내_6G_DPD_AI칩설계.md`, 출발점 설계의 알려진 문제는 `docs/v0_알려진문제.md`를 먼저 읽으세요.
 

@@ -1,0 +1,323 @@
+{
+  "target": "xc7z020clg400-1",
+  "clock_ns": 15,
+  "joint_goal_met": false,
+  "status": "Finite E58-E61 sequence completed; published v5 baseline unchanged",
+  "scope": "FPGA core OOC only, no board bitstream or physical board execution",
+  "E58": {
+    "source": "Same canonical v5 RTL",
+    "PnR": {
+      "DSP_primitive_count": 198,
+      "WNS_ns": -29.113,
+      "part": "xc7z020clg400-1",
+      "clock_ns": 15.0,
+      "resources": {
+        "LUT": 32467,
+        "FF": 14957,
+        "DSP": 198,
+        "BRAM_tiles": 7.5,
+        "URAM": 0
+      },
+      "WHS_ns": 0.041,
+      "failing_endpoints": {
+        "setup": 3284,
+        "hold": 0,
+        "pulse_width": 0
+      },
+      "unrouted_nets": 0,
+      "routing_errors": 0,
+      "no_clock_registers": 0,
+      "timing_pass": false,
+      "routing_pass": true,
+      "DRC_errors": 0
+    }
+  },
+  "E59": {
+    "parallel_rom": {
+      "RTL": {
+        "test": {
+          "comparison": {
+            "samples": 7680,
+            "Q12_mismatches": 0,
+            "passed": true
+          },
+          "steady_latency_max": 144,
+          "steady_interval_max": 134,
+          "II": 2,
+          "scope": "Native arithmetic vs archived/transformed RTL, no SDF"
+        },
+        "stress": {
+          "comparison": {
+            "samples": 5120,
+            "Q12_mismatches": 0,
+            "passed": true
+          },
+          "steady_latency_max": 144,
+          "steady_interval_max": 134,
+          "II": 2,
+          "scope": "Native arithmetic vs archived/transformed RTL, no SDF"
+        }
+      },
+      "synthesis": {
+        "DSP_primitive_count": 198,
+        "WNS_ns": -25.718,
+        "part": "xc7z020clg400-1",
+        "clock_ns": 15.0,
+        "resources": {
+          "LUT": 38943,
+          "FF": 14235,
+          "DSP": 198,
+          "BRAM_tiles": 7.5,
+          "URAM": 0
+        }
+      },
+      "PnR": {
+        "DSP_primitive_count": 198,
+        "WNS_ns": -28.414,
+        "part": "xc7z020clg400-1",
+        "clock_ns": 15.0,
+        "resources": {
+          "LUT": 38233,
+          "FF": 14662,
+          "DSP": 198,
+          "BRAM_tiles": 7.5,
+          "URAM": 0
+        },
+        "WHS_ns": 0.036,
+        "failing_endpoints": {
+          "setup": 5137,
+          "hold": 0,
+          "pulse_width": 0
+        },
+        "unrouted_nets": 0,
+        "routing_errors": 0,
+        "no_clock_registers": 0,
+        "timing_pass": false,
+        "routing_pass": true,
+        "DRC_errors": 0
+      },
+      "numerical_pass": true,
+      "hardware_pass": false
+    },
+    "interp_dsp": {
+      "RTL": {
+        "test": {
+          "comparison": {
+            "samples": 7680,
+            "Q12_mismatches": 0,
+            "passed": true
+          },
+          "steady_latency_max": 144,
+          "steady_interval_max": 134,
+          "II": 2,
+          "scope": "Native arithmetic vs archived/transformed RTL, no SDF"
+        },
+        "stress": {
+          "comparison": {
+            "samples": 5120,
+            "Q12_mismatches": 0,
+            "passed": true
+          },
+          "steady_latency_max": 144,
+          "steady_interval_max": 134,
+          "II": 2,
+          "scope": "Native arithmetic vs archived/transformed RTL, no SDF"
+        }
+      },
+      "synthesis": {
+        "DSP_primitive_count": 208,
+        "WNS_ns": -26.831,
+        "part": "xc7z020clg400-1",
+        "clock_ns": 15.0,
+        "resources": {
+          "LUT": 32947,
+          "FF": 14153,
+          "DSP": 208,
+          "BRAM_tiles": 7.5,
+          "URAM": 0
+        }
+      },
+      "PnR": {
+        "DSP_primitive_count": 208,
+        "WNS_ns": -28.17,
+        "part": "xc7z020clg400-1",
+        "clock_ns": 15.0,
+        "resources": {
+          "LUT": 31973,
+          "FF": 14540,
+          "DSP": 208,
+          "BRAM_tiles": 7.5,
+          "URAM": 0
+        },
+        "WHS_ns": 0.036,
+        "failing_endpoints": {
+          "setup": 4938,
+          "hold": 0,
+          "pulse_width": 0
+        },
+        "unrouted_nets": 0,
+        "routing_errors": 0,
+        "no_clock_registers": 0,
+        "timing_pass": false,
+        "routing_pass": true,
+        "DRC_errors": 0
+      },
+      "numerical_pass": true,
+      "hardware_pass": false
+    }
+  },
+  "E60": {
+    "unshare_critical3": {
+      "RTL": {
+        "test": {
+          "comparison": {
+            "samples": 7680,
+            "Q12_mismatches": 0,
+            "passed": true
+          },
+          "steady_latency_max": 144,
+          "steady_interval_max": 134,
+          "II": 2,
+          "scope": "Native arithmetic vs archived/transformed RTL, no SDF"
+        },
+        "stress": {
+          "comparison": {
+            "samples": 5120,
+            "Q12_mismatches": 0,
+            "passed": true
+          },
+          "steady_latency_max": 144,
+          "steady_interval_max": 134,
+          "II": 2,
+          "scope": "Native arithmetic vs archived/transformed RTL, no SDF"
+        }
+      },
+      "synthesis": {
+        "DSP_primitive_count": 211,
+        "WNS_ns": -26.832,
+        "part": "xc7z020clg400-1",
+        "clock_ns": 15.0,
+        "resources": {
+          "LUT": 32759,
+          "FF": 14061,
+          "DSP": 211,
+          "BRAM_tiles": 7.5,
+          "URAM": 0
+        }
+      },
+      "PnR": {
+        "DSP_primitive_count": 211,
+        "WNS_ns": -28.964,
+        "part": "xc7z020clg400-1",
+        "clock_ns": 15.0,
+        "resources": {
+          "LUT": 31805,
+          "FF": 14453,
+          "DSP": 211,
+          "BRAM_tiles": 7.5,
+          "URAM": 0
+        },
+        "WHS_ns": 0.037,
+        "failing_endpoints": {
+          "setup": 3197,
+          "hold": 0,
+          "pulse_width": 0
+        },
+        "unrouted_nets": 0,
+        "routing_errors": 0,
+        "no_clock_registers": 0,
+        "timing_pass": false,
+        "routing_pass": true,
+        "DRC_errors": 0
+      },
+      "numerical_pass": true,
+      "hardware_pass": false
+    },
+    "unshare_all9": {
+      "RTL": {
+        "test": {
+          "comparison": {
+            "samples": 7680,
+            "Q12_mismatches": 0,
+            "passed": true
+          },
+          "steady_latency_max": 144,
+          "steady_interval_max": 134,
+          "II": 2,
+          "scope": "Native arithmetic vs archived/transformed RTL, no SDF"
+        },
+        "stress": {
+          "comparison": {
+            "samples": 5120,
+            "Q12_mismatches": 0,
+            "passed": true
+          },
+          "steady_latency_max": 144,
+          "steady_interval_max": 134,
+          "II": 2,
+          "scope": "Native arithmetic vs archived/transformed RTL, no SDF"
+        }
+      },
+      "synthesis": {
+        "DSP_primitive_count": 217,
+        "WNS_ns": -26.14,
+        "part": "xc7z020clg400-1",
+        "clock_ns": 15.0,
+        "resources": {
+          "LUT": 32650,
+          "FF": 13742,
+          "DSP": 217,
+          "BRAM_tiles": 7.5,
+          "URAM": 0
+        }
+      },
+      "PnR": {
+        "DSP_primitive_count": 217,
+        "WNS_ns": -27.868,
+        "part": "xc7z020clg400-1",
+        "clock_ns": 15.0,
+        "resources": {
+          "LUT": 31648,
+          "FF": 14213,
+          "DSP": 217,
+          "BRAM_tiles": 7.5,
+          "URAM": 0
+        },
+        "WHS_ns": 0.037,
+        "failing_endpoints": {
+          "setup": 3372,
+          "hold": 0,
+          "pulse_width": 0
+        },
+        "unrouted_nets": 0,
+        "routing_errors": 0,
+        "no_clock_registers": 0,
+        "timing_pass": false,
+        "routing_pass": true,
+        "DRC_errors": 0
+      },
+      "numerical_pass": true,
+      "hardware_pass": false
+    }
+  },
+  "E61": {
+    "fresh_control": {
+      "fresh_HLS_II": [
+        7
+      ],
+      "constraint_failure": "Actual HLS time-loop II is not 2; no P&R performed"
+    },
+    "auto_latency": {
+      "fresh_HLS_II": [
+        7
+      ],
+      "constraint_failure": "Actual HLS time-loop II is not 2; no P&R performed"
+    },
+    "registered_products": {
+      "fresh_HLS_II": [
+        8
+      ],
+      "constraint_failure": "Actual HLS time-loop II is not 2; no P&R performed"
+    }
+  }
+}

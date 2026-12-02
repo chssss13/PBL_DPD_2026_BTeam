@@ -1,0 +1,88 @@
+{
+  "scope": "E49 all-layer reset=update shared GRU; test7680 PA surrogate metrics. Initial rows are original weights mapped into the changed structure, not the unchanged dense GRU.",
+  "selection_used_test": false,
+  "selected_row": "float_hw",
+  "rows": {
+    "original_float": {
+      "metrics": {
+        "eligible": true,
+        "NMSE_dB": -15.001431465148926,
+        "EVM_dB": -16.200974008338783,
+        "ACLR_L_dBc": -33.344448784772894,
+        "ACLR_R_dBc": -32.526579698208884,
+        "ACLR_AVG_dBc": -32.93551424149089,
+        "max_amplitude": 0.987914502620697
+      },
+      "scope": "Original checkpoint mapped into all-layer shared structure"
+    },
+    "original_hw": {
+      "metrics": {
+        "eligible": true,
+        "NMSE_dB": -15.001566886901855,
+        "EVM_dB": -16.234704895820364,
+        "ACLR_L_dBc": -33.33247693144293,
+        "ACLR_R_dBc": -32.58617181994335,
+        "ACLR_AVG_dBc": -32.95932437569314,
+        "max_amplitude": 0.9869793847452022
+      }
+    },
+    "float_hw": {
+      "selection": {
+        "selected_epoch": 95,
+        "selected_validation": {
+          "eligible": true,
+          "NMSE_dB": -44.11387252807617,
+          "EVM_dB": -46.67750814830956,
+          "ACLR_L_dBc": -51.310698035828736,
+          "ACLR_R_dBc": -49.51188843887772,
+          "ACLR_AVG_dBc": -50.41129323735323,
+          "max_amplitude": 0.9227882646116234
+        },
+        "selected_lr": 6.25e-05,
+        "selection_used_test": false,
+        "trained_epochs": 100,
+        "elapsed_seconds": 1350.8171452999813,
+        "finished_at": "2026-11-28T05:48:09.704157+09:00"
+      },
+      "training_pass": true,
+      "metrics": {
+        "eligible": true,
+        "NMSE_dB": -43.84175109863281,
+        "EVM_dB": -46.60674107290991,
+        "ACLR_L_dBc": -50.45882167258625,
+        "ACLR_R_dBc": -48.938267243179645,
+        "ACLR_AVG_dBc": -49.698544457882946,
+        "max_amplitude": 0.9149106647051254
+      }
+    },
+    "qat_hw": {
+      "selection": {
+        "selected_epoch": 78,
+        "selected_validation": {
+          "eligible": true,
+          "NMSE_dB": -37.0788688659668,
+          "EVM_dB": -38.89385622191863,
+          "ACLR_L_dBc": -48.04776620142746,
+          "ACLR_R_dBc": -47.41068079157395,
+          "ACLR_AVG_dBc": -47.72922349650071,
+          "max_amplitude": 0.8903818969887873
+        },
+        "selected_lr": 0.000125,
+        "selection_used_test": false,
+        "trained_epochs": 93,
+        "elapsed_seconds": 6095.950464599999,
+        "finished_at": "2026-11-28T07:29:50.622440+09:00"
+      },
+      "training_pass": true,
+      "metrics": {
+        "eligible": true,
+        "NMSE_dB": -36.80861282348633,
+        "EVM_dB": -38.94651818117975,
+        "ACLR_L_dBc": -47.14449040545118,
+        "ACLR_R_dBc": -46.58734067389824,
+        "ACLR_AVG_dBc": -46.86591553967471,
+        "max_amplitude": 0.8873773893094974
+      }
+    }
+  }
+}
