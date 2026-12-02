@@ -1,0 +1,8 @@
+List of CLB Tiles
+CLEL_L_X35Y92
+CLEL_R_X35Y92
+
+List of Congested Nets
+Loop_LOOP_T_proc_U0/mul_15ns_15s_30_1_1_U787/tmp_product_i_123_n_26
+Loop_LOOP_T_proc_U0/mul_15ns_15s_30_1_1_U787/tmp_product_i_143_n_15
+

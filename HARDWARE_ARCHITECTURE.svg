@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="780" viewBox="0 0 1320 780" role="img" aria-labelledby="title desc">
+<title id="title">LW-ResGRU DPD v4.7 하드웨어 구조</title>
+<desc id="desc">I/Q 데이터 경로, 외부 모델 계수와 FIFO, GRU 은닉 상태 피드백을 보여 준다.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#334155"/></marker></defs>
+<style>
+text {font-family: 'Malgun Gothic', 'Noto Sans KR', sans-serif; fill:#14213a; font-size:17px}
+.title {font-size:32px;font-weight:700} .section {font-size:22px;font-weight:700}
+.label {font-weight:700} .small {font-size:15px} .muted {fill:#475569}
+</style>
+<rect width="1320" height="780" fill="#f8fafc"/>
+
+<text x="35" y="50" class="title" text-anchor="start">LW-ResGRU DPD v4.7 하드웨어 구조</text>
+<text x="35" y="78" class="muted" text-anchor="start">한 호출은 연속 I/Q 64쌍을 처리한다. 각 층의 은닉 상태는 샘플마다 갱신된다.</text>
+<rect x="24" y="100" width="1272" height="196" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="45" y="134" class="section" text-anchor="start">I/Q 데이터 경로</text>
+<rect x="45" y="155" width="95" height="64" rx="12" fill="#dbeafe" stroke="#cbd5e1"/>
+<text x="92.5" y="182" class="label" text-anchor="middle">입력 I/Q</text>
+<text x="92.5" y="205" class="small" text-anchor="middle">한 쌍</text>
+<rect x="160" y="155" width="135" height="64" rx="12" fill="#dbeafe" stroke="#cbd5e1"/>
+<text x="227.5" y="182" class="label" text-anchor="middle">FEx</text>
+<text x="227.5" y="205" class="small" text-anchor="middle">특징 6개</text>
+<path d="M 140 187 H 160" fill="none" stroke="#334155" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="315" y="155" width="110" height="64" rx="12" fill="#dbeafe" stroke="#cbd5e1"/>
+<text x="370.0" y="182" class="label" text-anchor="middle">입력 FC</text>
+<text x="370.0" y="205" class="small" text-anchor="middle">6 → 5</text>
+<path d="M 295 187 H 315" fill="none" stroke="#334155" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="445" y="155" width="105" height="64" rx="12" fill="#dbeafe" stroke="#cbd5e1"/>
+<text x="497.5" y="182" class="label" text-anchor="middle">PReLU</text>
+<text x="497.5" y="205" class="small" text-anchor="middle">5성분</text>
+<path d="M 425 187 H 445" fill="none" stroke="#334155" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="570" y="155" width="120" height="64" rx="12" fill="#ffedd5" stroke="#cbd5e1"/>
+<text x="630.0" y="182" class="label" text-anchor="middle">ResGRU 1</text>
+<text x="630.0" y="205" class="small" text-anchor="middle">5 → 5</text>
+<path d="M 550 187 H 570" fill="none" stroke="#334155" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="710" y="155" width="120" height="64" rx="12" fill="#ffedd5" stroke="#cbd5e1"/>
+<text x="770.0" y="182" class="label" text-anchor="middle">ResGRU 2</text>
+<text x="770.0" y="205" class="small" text-anchor="middle">5 → 5</text>
+<path d="M 690 187 H 710" fill="none" stroke="#334155" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="850" y="155" width="120" height="64" rx="12" fill="#ffedd5" stroke="#cbd5e1"/>
+<text x="910.0" y="182" class="label" text-anchor="middle">ResGRU 3</text>
+<text x="910.0" y="205" class="small" text-anchor="middle">5 → 5</text>
+<path d="M 830 187 H 850" fill="none" stroke="#334155" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="990" y="155" width="120" height="64" rx="12" fill="#dbeafe" stroke="#cbd5e1"/>
+<text x="1050.0" y="182" class="label" text-anchor="middle">출력 FC</text>
+<text x="1050.0" y="205" class="small" text-anchor="middle">5 → 2</text>
+<path d="M 970 187 H 990" fill="none" stroke="#334155" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="1130" y="155" width="140" height="64" rx="12" fill="#dbeafe" stroke="#cbd5e1"/>
+<text x="1200.0" y="182" class="label" text-anchor="middle">보정 I/Q</text>
+<text x="1200.0" y="205" class="small" text-anchor="middle">PA로 전달</text>
+<path d="M 1110 187 H 1130" fill="none" stroke="#334155" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="160" y="231" width="165" height="55" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="242.5" y="258" class="label" text-anchor="middle">FEx BRAM ROM</text>
+<text x="242.5" y="281" class="small" text-anchor="middle">역제곱근 조회</text>
+<path d="M 227 231 V 221" fill="none" stroke="#334155" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="24" y="310" width="1272" height="184" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="45" y="344" class="section" text-anchor="start">가중치·bias 전달 경로</text>
+<rect x="45" y="360" width="210" height="64" rx="12" fill="#dcfce7" stroke="#cbd5e1"/>
+<text x="150.0" y="387" class="label" text-anchor="middle">외부 계수 입력</text>
+<text x="150.0" y="410" class="small" text-anchor="middle">가중치·bias·기타 계수</text>
+<rect x="282" y="360" width="180" height="64" rx="12" fill="#dcfce7" stroke="#cbd5e1"/>
+<text x="372.0" y="387" class="label" text-anchor="middle">입력 준비</text>
+<text x="372.0" y="410" class="small" text-anchor="middle">생산 블록</text>
+<rect x="490" y="360" width="170" height="64" rx="12" fill="#dcfce7" stroke="#cbd5e1"/>
+<text x="575.0" y="387" class="label" text-anchor="middle">계수 FIFO</text>
+<text x="575.0" y="410" class="small" text-anchor="middle">호출 간 임시 보관</text>
+<rect x="688" y="360" width="255" height="64" rx="12" fill="#dcfce7" stroke="#cbd5e1"/>
+<text x="815.5" y="387" class="label" text-anchor="middle">연산 블록</text>
+<text x="815.5" y="410" class="small" text-anchor="middle">FC·PReLU·ResGRU</text>
+<path d="M 255 392 H 282" fill="none" stroke="#334155" stroke-width="2.3" marker-end="url(#arrow)"/>
+<path d="M 462 392 H 490" fill="none" stroke="#334155" stroke-width="2.3" marker-end="url(#arrow)"/>
+<path d="M 660 392 H 688" fill="none" stroke="#334155" stroke-width="2.3" marker-end="url(#arrow)"/>
+<text x="45" y="452" class="small" text-anchor="start">1층 입력 가중치 75개는 FIFO 출력에서 곱셈기로 직접 전달한다.</text>
+<text x="45" y="475" class="small" text-anchor="start">2층 입력·순환 가중치 150개는 최초 보관 레지스터에서 읽어 후속 지연 단계를 줄인다.</text>
+<text x="1000" y="382" class="label" text-anchor="start">같은 계수를</text>
+<text x="1000" y="406" class="small" text-anchor="start">64샘플에 재사용</text>
+<rect x="24" y="509" width="1272" height="244" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="45" y="544" class="section" text-anchor="start">ResGRU 한 층 내부</text>
+<rect x="45" y="595" width="145" height="62" rx="12" fill="#dbeafe" stroke="#cbd5e1"/>
+<text x="117.5" y="622" class="label" text-anchor="middle">현재 층 입력</text>
+<text x="117.5" y="645" class="small" text-anchor="middle">xₜ</text>
+<rect x="254" y="595" width="210" height="62" rx="12" fill="#ffedd5" stroke="#cbd5e1"/>
+<text x="359.0" y="622" class="label" text-anchor="middle">GRU 계산</text>
+<text x="359.0" y="645" class="small" text-anchor="middle">r, z, n으로 hₜ 계산</text>
+<rect x="541" y="595" width="175" height="62" rx="12" fill="#ffedd5" stroke="#cbd5e1"/>
+<text x="628.5" y="622" class="label" text-anchor="middle">상태 갱신</text>
+<text x="628.5" y="645" class="small" text-anchor="middle">hₜ 5성분</text>
+<rect x="795" y="595" width="190" height="62" rx="12" fill="#ffedd5" stroke="#cbd5e1"/>
+<text x="890.0" y="622" class="label" text-anchor="middle">잔차 가산</text>
+<text x="890.0" y="645" class="small" text-anchor="middle">hₜ + 계수 × xₜ</text>
+<rect x="1058" y="595" width="205" height="62" rx="12" fill="#dbeafe" stroke="#cbd5e1"/>
+<text x="1160.5" y="622" class="label" text-anchor="middle">층 출력</text>
+<text x="1160.5" y="645" class="small" text-anchor="middle">다음 층 또는 출력 FC</text>
+<path d="M 190 626 H 254" fill="none" stroke="#334155" stroke-width="2.3" marker-end="url(#arrow)"/>
+<path d="M 464 626 H 541" fill="none" stroke="#334155" stroke-width="2.3" marker-end="url(#arrow)"/>
+<path d="M 716 626 H 795" fill="none" stroke="#334155" stroke-width="2.3" marker-end="url(#arrow)"/>
+<path d="M 985 626 H 1058" fill="none" stroke="#334155" stroke-width="2.3" marker-end="url(#arrow)"/>
+<path d="M 115 595 V 565 H 885 V 595" fill="none" stroke="#2563eb" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="450" y="678" width="268" height="62" rx="12" fill="#f3e8ff" stroke="#cbd5e1"/>
+<text x="584.0" y="705" class="label" text-anchor="middle">H MEM · 층별 상태 저장</text>
+<text x="584.0" y="728" class="small" text-anchor="middle">다음 샘플에서 hₜ를 읽음</text>
+<path d="M 627 657 V 678" fill="none" stroke="#7c3aed" stroke-width="2.3" marker-end="url(#arrow)"/>
+<path d="M 450 710 H 350 V 657" fill="none" stroke="#7c3aed" stroke-width="2.3" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text x="746" y="720" class="small" text-anchor="start">보라색 경로는 같은 층의 다음 샘플로 이어진다.</text>
+</svg>
