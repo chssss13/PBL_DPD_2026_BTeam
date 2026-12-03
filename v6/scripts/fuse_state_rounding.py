@@ -9,6 +9,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--state-count", type=int, choices=(10, 15), default=15)
     args = parser.parse_args()
     consumer = "ResGRU_Loop_LOOP_T_proc.v"
     operator = "ResGRU_am_submul_15s_15s_12ns_28_1_1.v"
@@ -22,7 +23,7 @@ def main():
         r"^(assign h_rounded(?:_\d+)?_fu_\d+_p2 = )\((trunc_ln296_\w+) \+ zext_ln296_\w+\);$",
         r"\1\2;", rtl, flags=re.M,
     )
-    if (sums, rounds) != (15, 15) or dsp.count("assign dout = m;") != 1:
+    if (sums, rounds) != (args.state_count, args.state_count) or dsp.count("assign dout = m;") != 1:
         raise ValueError("Unexpected state update wiring")
     dsp = dsp.replace("assign dout = m;", """// Scale n to the product's fractional precision and add half an output LSB.
 wire signed [47:0] aligned_n = $signed({in1, 1'b1, 11'b0});

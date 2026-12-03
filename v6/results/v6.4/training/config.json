@@ -1,0 +1,39 @@
+{
+  "scope": "original",
+  "mode": "qat",
+  "apot_scope": "W_ir and W_iz only, all GRU layers",
+  "weight_shifts": [
+    3,
+    5,
+    7,
+    9,
+    10,
+    11,
+    12
+  ],
+  "frame": 50,
+  "stride": 1,
+  "batch": 64,
+  "shuffle": "torch_randperm",
+  "frames": 22599,
+  "seed": 4574,
+  "lr": 0.00025,
+  "epochs": 100,
+  "target_gain": 2.5208089983008746,
+  "initialization": "pretrained",
+  "layers": 3,
+  "init_dpd": "v5\\results\\v5.1\\weights\\dpd.pt",
+  "selection": "validation worst shortfall, total shortfall, then NMSE",
+  "validation_limits": {
+    "nmse": -43.48,
+    "aclr_l": -50.39,
+    "aclr_r": -47.83
+  },
+  "optimizer": "AdamW",
+  "weight_decay": 0.01,
+  "clip": 200,
+  "scheduler_patience": 5,
+  "lr_decay_start_epoch": 0,
+  "early_stop_patience": null,
+  "early_stop_min_epoch": null
+}

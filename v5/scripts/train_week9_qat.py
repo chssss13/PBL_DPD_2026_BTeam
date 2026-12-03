@@ -167,6 +167,7 @@ def main():
                         help="Select by smallest worst shortfall from the three validation targets.")
     parser.add_argument("--init-dpd", type=Path, help="Initialize from an existing full GRU checkpoint.")
     parser.add_argument("--scratch", action="store_true", help="Use the original 100-epoch FP32 training protocol with fresh initialization.")
+    parser.add_argument("--layers", type=int, choices=(2, 3), default=3)
     parser.add_argument("--loader-shuffle", action="store_true",
                         help="Use shuffled PyTorch DataLoader batches for a scratch reproduction trial.")
     args = parser.parse_args()
@@ -180,6 +181,8 @@ def main():
         parser.error("--loader-shuffle requires --scratch")
     if args.scratch and args.mode != "float":
         parser.error("--scratch requires float mode")
+    if args.layers != 3 and not (args.scratch and args.scope == "original"):
+        parser.error("--layers 2 requires original float --scratch")
     output = args.output.resolve()
     output.mkdir(parents=True)
     os.chdir(DATA)
@@ -187,7 +190,7 @@ def main():
     from eval_pa import load_dataset, models, set_target_gain, metrics
     torch.manual_seed(4574)
     torch.set_num_threads(2)
-    original = models.CoreModel(2,5,3,"rgruwfex",residual_type=2)
+    original = models.CoreModel(2,5,args.layers,"rgruwfex",residual_type=2)
     pa = models.CoreModel(2,8,1,"dgru")
     for m, stage in ((original,"train_dpd"),(pa,"train_pa")):
         if args.scratch and stage == "train_dpd":
@@ -236,6 +239,7 @@ def main():
         "shuffle": "pytorch_dataloader" if args.loader_shuffle else "torch_randperm",
         "frames": len(frames), "seed": 4574, "lr": lr, "epochs": args.epochs, "target_gain": gain,
         "initialization": "scratch" if args.scratch else "pretrained",
+        "layers": args.layers,
         "init_dpd": str(init_dpd.relative_to(ROOT)) if init_dpd and init_dpd.is_relative_to(ROOT) else str(init_dpd) if init_dpd else None,
         "selection": ("validation worst shortfall, total shortfall, then mean ACLR" if limits else
                       "validation FP32 mean ACLR" if args.scratch else "validation fixed-point mean ACLR"),

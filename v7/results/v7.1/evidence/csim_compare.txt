@@ -1,0 +1,1 @@
+Compared 7680 I/Q samples and 15360 words. Differing samples: 0. Differing words: 0. Maximum Q12 difference: 0 LSB.

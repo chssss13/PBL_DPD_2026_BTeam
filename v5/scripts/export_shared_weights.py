@@ -11,16 +11,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('checkpoint', type=Path)
     parser.add_argument('out', type=Path)
+    parser.add_argument('--layers', type=int, choices=(2, 3), default=3)
     args = parser.parse_args()
     state = torch.load(args.checkpoint, map_location='cpu', weights_only=True)
     root = Path(__file__).resolve().parents[2]
     fixture = root / 'v4/result/v4.1/golden/vectors'
     args.out.mkdir(parents=True)
     shutil.copytree(fixture, args.out / 'vectors')
-    write_weights(state, args.out / 'weights')
+    write_weights(state, args.out / 'weights', args.layers)
 
 
-def write_weights(state, weights):
+def write_weights(state, weights, layers=3):
     weights.mkdir(exist_ok=True)
 
     def write(name, values):
@@ -30,8 +31,8 @@ def write_weights(state, weights):
                       ('W_out', 'fc_out.weight'), ('b_out', 'fc_out.bias'),
                       ('prelu', 'in_act.alpha')]:
         write(name, state[f'backbone.{key}'])
-    write('gating', torch.cat([state[f'backbone.rnn.gates.{i}'] for i in range(3)]).sigmoid())
-    for layer in range(3):
+    write('gating', torch.cat([state[f'backbone.rnn.gates.{i}'] for i in range(layers)]).sigmoid())
+    for layer in range(layers):
         prefix = f'backbone.rnn.rnn_layers.{layer}.'
         for filename, key in [('W_i', 'weight_ih_l0'), ('W_h', 'weight_hh_l0'),
                               ('b_i', 'bias_ih_l0'), ('b_h', 'bias_hh_l0')]:

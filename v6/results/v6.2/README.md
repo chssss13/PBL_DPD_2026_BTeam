@@ -30,7 +30,7 @@ vivado -mode batch -source v5/scripts/route_v52_pynq.tcl -tclargs v5/prj_v62_fex
 | FF | 19,845 | 19,921 |
 | DSP | 220 | 220 |
 
-[DSP 상한 220개를 적용한 v5.1](../../../v5/results/v5.1/V47_QAT_MEMO.md)을 비교 기준으로 사용한다. ZU7EV의 15 ns 배치·배선 기준 WNS는 −1.537 ns이며, LUT 50,235개와 DSP 220개를 사용했다. [v6.1 U785 DSP 매핑 실험](../v6.1/README.md)
+[v6.1 · DSP 상한 220개 적용](../v6.1/README.md)을 비교 기준으로 사용한다. ZU7EV의 15 ns 배치·배선 기준 WNS는 −1.537 ns이며, LUT 50,235개와 DSP 220개를 사용했다.
 
 최악 경로는 FEx 역수 ROM의 `q0_reg_1`에서 GRU 게이트 입력 레지스터 `select_ln280_27_reg_115454_reg[11]`의 CE 핀까지다. 경로는 FEx 곱셈기 `U785`의 LUT·캐리 로직을 지나며, 데이터 경로 지연 16.386 ns는 로직 7.818 ns와 배선 8.568 ns로 구성된다. [배선 후 타이밍 리포트](../../../v5/results/v5.1/evidence/dsp220/routed/timing_summary.rpt)
 
