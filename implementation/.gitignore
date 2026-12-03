@@ -1,0 +1,9 @@
+/build/
+/sim_build/
+/lan_build/
+/ps_sim_build/
+/prj_vitis_lan/
+/prj_vitis_lan_unified/
+/*.log
+/*.err
+/*.jou
