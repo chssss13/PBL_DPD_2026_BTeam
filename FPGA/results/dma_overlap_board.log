@@ -1,0 +1,57 @@
+attempting to launch hw_server
+
+****** Xilinx hw_server v2024.1.0
+  **** Build date : Mar  6 2024 at 20:50:54
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+INFO: hw_server application started
+INFO: Use Ctrl-C to exit hw_server application
+
+
+
+****** Xilinx hw_server v2024.1.0
+
+  **** Build date : Mar  6 2024 at 20:50:54
+
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+
+
+INFO: hw_server application started
+
+INFO: Use Ctrl-C to exit hw_server application
+
+
+
+
+INFO: To connect to this hw_server instance use url: TCP:127.0.0.1:3121
+
+
+
+DDR_PGSR0=FD080030:   80004FFF
+
+PL0_REF_CTRL=FF5E00C0:   01011600
+
+WARNING: If the reset is being triggered after powering on the device,
+ 
+         write bootloop at reset vector address (0xffff0000), or use
+ 
+         -clear-registers option, to avoid unpredictable behavior.
+ 
+         Further warnings will be suppressed
+RUN=1 PC=pc: 0000000000002030
+
+DMA_METRICS=1145913649 0 25072 99990005 7680 24208 1838 4098 4098 0 0 0
+RESULT run=1 words=15360 mismatches=0 total_us=250.745062 total_msps=30.628719 dma_us=242.104198 prep_us=18.381837 prep_inclusive_msps=28.536724
+RUN=2 PC=pc: 0000000000002030
+
+DMA_METRICS=1145913649 0 25069 99990005 7680 24208 1807 4098 4098 0 0 0
+RESULT run=2 words=15360 mismatches=0 total_us=250.715059 total_msps=30.632384 dma_us=242.104198 prep_us=18.071806 prep_inclusive_msps=28.572825
+RUN=3 PC=pc: 0000000000002030
+
+DMA_METRICS=1145913649 0 25069 99990005 7680 24208 1816 4098 4098 0 0 0
+RESULT run=3 words=15360 mismatches=0 total_us=250.715059 total_msps=30.632384 dma_us=242.104198 prep_us=18.161815 prep_inclusive_msps=28.563260
+DMA_OVERLAP_BOARD_PASS

@@ -1,0 +1,292 @@
+#-----------------------------------------------------------
+# Vivado v2024.1 (64-bit)
+# SW Build 5076996 on Wed May 22 18:37:14 MDT 2024
+# IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
+# SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
+# Start of session at: Fri Dec  4 19:07:30 2026
+# Process ID: 5108
+# Current directory: C:/pbl_project/PBL_DPD_2026_BTeam
+# Command line: vivado.exe -mode batch -source implementation/amp3_double/sim_dma.tcl -log implementation/amp3_double/dma_overlap_sim.log -journal implementation/amp3_double/dma_overlap_sim.jou
+# Log file: C:/pbl_project/PBL_DPD_2026_BTeam/implementation/amp3_double/dma_overlap_sim.log
+# Journal file: C:/pbl_project/PBL_DPD_2026_BTeam\implementation/amp3_double/dma_overlap_sim.jou
+# Running On        :DESKTOP-FJ2OF03
+# Platform          :Windows Server 2016 or Windows 10
+# Operating System  :26300
+# Processor Detail  :Intel(R) Core(TM) i5-14500T
+# CPU Frequency     :1690 MHz
+# CPU Physical cores:14
+# CPU Logical cores :20
+# Host memory       :34031 MB
+# Swap memory       :3368 MB
+# Total Virtual     :37399 MB
+# Available Virtual :12962 MB
+#-----------------------------------------------------------
+source implementation/amp3_double/sim_dma.tcl
+# set root [file normalize [file join [file dirname [info script]] ../..]]
+# create_project -force dma_sim [file join $root implementation amp3_double stream_overlap_sim] -part xczu7ev-ffvc1156-2-e
+create_project: Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 532.883 ; gain = 199.285
+# add_files [glob [file join $root v5.1_amp3_opt rtl *.v]]
+# add_files [glob [file join $root v5.1_amp3_opt rtl *.dat]]
+# foreach f {dpd_dma_core.v dpd_stream.v tb_stream.v} {add_files [file join $root implementation amp3_double $f]}
+# foreach f {iq.hex expected.hex} {add_files [file join $root v5.1_amp3_opt test $f]}
+# set_property top tb_stream [get_filesets sim_1]
+# set_property xsim.simulate.runtime all [get_filesets sim_1]
+# if {[info exists ::env(DPD_STREAM_STRESS)] && $::env(DPD_STREAM_STRESS) eq "1"} {
+#  set_property -name xsim.simulate.xsim.more_options -value {-testplusarg stream_stress} -objects [get_filesets sim_1]
+# }
+# launch_simulation
+Command: launch_simulation 
+INFO: [Vivado 12-12493] Simulation top is 'tb_stream'
+WARNING: [Vivado 12-13340] Unable to auto find GCC executables from simulator install path! (path not set)
+INFO: [Vivado 12-5682] Launching behavioral simulation in 'C:/pbl_project/PBL_DPD_2026_BTeam/implementation/amp3_double/stream_overlap_sim/dma_sim.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-51] Simulation object is 'sim_1'
+INFO: [SIM-utils-72] Using boost library from 'C:/Xilinx/Vivado/2024.1/tps/boost_1_72_0'
+INFO: [SIM-utils-54] Inspecting design source files for 'tb_stream' in fileset 'sim_1'...
+INFO: [SIM-utils-43] Exported 'C:/pbl_project/PBL_DPD_2026_BTeam/implementation/amp3_double/stream_overlap_sim/dma_sim.sim/sim_1/behav/xsim/ResGRU_Loop_LOOP_T_proc_fex_inverse_rom_ROM_1P_BRAM_1R.dat'
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_1'...
+INFO: [USF-XSim-2] XSim::Compile design
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in 'C:/pbl_project/PBL_DPD_2026_BTeam/implementation/amp3_double/stream_overlap_sim/dma_sim.sim/sim_1/behav/xsim'
+"xvlog --incr --relax -prj tb_stream_vlog.prj"
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU
+INFO: [VRFC 10-311] analyzing module fifo_lockstep_control
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_Block_entry_split_proc.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_Block_entry_split_proc
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_Loop_LOOP_T_proc.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_Loop_LOOP_T_proc
+INFO: [VRFC 10-311] analyzing module ResGRU_fifo_w16_d2_S
+INFO: [VRFC 10-311] analyzing module ResGRU_fifo_w16_d2_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_Loop_LOOP_T_proc_fex_inverse_rom_ROM_1P_BRAM_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_Loop_LOOP_T_proc_fex_inverse_rom_ROM_1P_BRAM_1R
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_Recurrent_Row_Product_0_0_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_Recurrent_Row_Product_0_0_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_Recurrent_Row_Product_0_1_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_Recurrent_Row_Product_0_1_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_Recurrent_Row_Product_0_2_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_Recurrent_Row_Product_0_2_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_Recurrent_Row_Product_0_3_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_Recurrent_Row_Product_0_3_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_Recurrent_Row_Product_0_4_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_Recurrent_Row_Product_0_4_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_Recurrent_Row_Product_1_0_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_Recurrent_Row_Product_1_0_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_Recurrent_Row_Product_1_1_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_Recurrent_Row_Product_1_1_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_Recurrent_Row_Product_1_2_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_Recurrent_Row_Product_1_2_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_Recurrent_Row_Product_1_3_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_Recurrent_Row_Product_1_3_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_Recurrent_Row_Product_1_4_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_Recurrent_Row_Product_1_4_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_Recurrent_Row_Product_2_0_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_Recurrent_Row_Product_2_0_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_Recurrent_Row_Product_2_1_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_Recurrent_Row_Product_2_1_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_Recurrent_Row_Product_2_2_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_Recurrent_Row_Product_2_2_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_Recurrent_Row_Product_2_3_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_Recurrent_Row_Product_2_3_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_Recurrent_Row_Product_2_4_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_Recurrent_Row_Product_2_4_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_Recurrent_Row_Product_3_0_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_Recurrent_Row_Product_3_0_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_Recurrent_Row_Product_3_1_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_Recurrent_Row_Product_3_1_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_Recurrent_Row_Product_3_2_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_Recurrent_Row_Product_3_2_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_Recurrent_Row_Product_3_3_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_Recurrent_Row_Product_3_3_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_Recurrent_Row_Product_3_4_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_Recurrent_Row_Product_3_4_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_Recurrent_Row_Product_4_0_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_Recurrent_Row_Product_4_0_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_Recurrent_Row_Product_4_1_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_Recurrent_Row_Product_4_1_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_Recurrent_Row_Product_4_2_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_Recurrent_Row_Product_4_2_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_Recurrent_Row_Product_4_3_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_Recurrent_Row_Product_4_3_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_Recurrent_Row_Product_4_4_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_Recurrent_Row_Product_4_4_ap_fixed_15_3_0_0_0_ap_fixed_14_4_0_0_0_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_Registered_Reset_Operand.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_Registered_Reset_Operand
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_am_submul_15s_15s_12ns_28_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_am_submul_15s_15s_12ns_28_1_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module ResGRU_am_submul_15s_15s_12ns_28_1_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_fifo_w14_d2_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_fifo_w14_d2_S
+INFO: [VRFC 10-311] analyzing module ResGRU_fifo_w14_d2_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_fifo_w15_d2_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_fifo_w15_d2_S
+INFO: [VRFC 10-311] analyzing module ResGRU_fifo_w15_d2_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_fifo_w18_d2_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_fifo_w18_d2_S
+INFO: [VRFC 10-311] analyzing module ResGRU_fifo_w18_d2_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_fifo_w19_d2_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_fifo_w19_d2_S
+INFO: [VRFC 10-311] analyzing module ResGRU_fifo_w19_d2_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_fifo_w20_d2_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_fifo_w20_d2_S
+INFO: [VRFC 10-311] analyzing module ResGRU_fifo_w20_d2_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_fifo_w22_d2_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_fifo_w22_d2_S
+INFO: [VRFC 10-311] analyzing module ResGRU_fifo_w22_d2_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_fifo_w29_d2_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_fifo_w29_d2_S
+INFO: [VRFC 10-311] analyzing module ResGRU_fifo_w29_d2_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_fifo_w32_d2_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_fifo_w32_d2_S
+INFO: [VRFC 10-311] analyzing module ResGRU_fifo_w32_d2_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_flow_control_loop_delay_pipe.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_flow_control_loop_delay_pipe
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_mul_15ns_15s_30_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_mul_15ns_15s_30_1_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_mul_15s_14s_29_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_mul_15s_14s_29_1_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_mul_15s_15ns_30_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_mul_15s_15ns_30_1_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_mul_15s_15s_30_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_mul_15s_15s_30_1_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_mul_15s_29s_29_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_mul_15s_29s_29_1_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_mul_18s_32s_32_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_mul_18s_32s_32_1_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_mul_19s_15s_34_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_mul_19s_15s_34_1_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_mul_7ns_6ns_13_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_mul_7ns_6ns_13_1_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_mul_8ns_7ns_15_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_mul_8ns_7ns_15_1_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_sigmoid_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_sigmoid_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_sparsemux_257_7_21_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_sparsemux_257_7_21_1_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_sparsemux_513_8_23_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_sparsemux_513_8_23_1_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_sparsemux_9_3_15_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_sparsemux_9_3_15_1_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/v5.1_amp3_opt/rtl/ResGRU_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ResGRU_tanh_comb_ap_fixed_15_3_0_0_0_ap_fixed_15_3_0_0_0_config_a_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/implementation/amp3_double/dpd_dma_core.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module dpd_dma_core
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/implementation/amp3_double/dpd_stream.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module dpd_stream
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/implementation/amp3_double/tb_stream.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tb_stream
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/pbl_project/PBL_DPD_2026_BTeam/implementation/amp3_double/stream_overlap_sim/dma_sim.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl
+run_program: Time (s): cpu = 00:00:00 ; elapsed = 00:00:07 . Memory (MB): peak = 537.117 ; gain = 0.000
+INFO: [USF-XSim-69] 'compile' step finished in '7' seconds
+INFO: [USF-XSim-3] XSim::Elaborate design
+INFO: [USF-XSim-61] Executing 'ELABORATE' step in 'C:/pbl_project/PBL_DPD_2026_BTeam/implementation/amp3_double/stream_overlap_sim/dma_sim.sim/sim_1/behav/xsim'
+"xelab --incr --debug typical --relax --mt 2 -L xil_defaultlib -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_stream_behav xil_defaultlib.tb_stream xil_defaultlib.glbl -log elaborate.log"
+Vivado Simulator v2024.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Xilinx/Vivado/2024.1/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_stream_behav xil_defaultlib.tb_stream xil_defaultlib.glbl -log elaborate.log 
+Using 2 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module xil_defaultlib.ResGRU_Block_entry_split_proc
+Compiling module xil_defaultlib.ResGRU_Loop_LOOP_T_proc_fex_inve...
+Compiling module xil_defaultlib.ResGRU_sparsemux_257_7_21_1_1(di...
+Compiling module xil_defaultlib.ResGRU_mul_7ns_6ns_13_1_1(NUM_ST...
+Compiling module xil_defaultlib.ResGRU_sigmoid_comb_ap_fixed_15_...
+Compiling module xil_defaultlib.ResGRU_mul_15s_14s_29_1_1(NUM_ST...
+Compiling module xil_defaultlib.ResGRU_Recurrent_Row_Product_0_0...
+Compiling module xil_defaultlib.ResGRU_Recurrent_Row_Product_0_1...
+Compiling module xil_defaultlib.ResGRU_Recurrent_Row_Product_0_2...
+Compiling module xil_defaultlib.ResGRU_Recurrent_Row_Product_0_3...
+Compiling module xil_defaultlib.ResGRU_Recurrent_Row_Product_0_4...
+Compiling module xil_defaultlib.ResGRU_Recurrent_Row_Product_1_0...
+Compiling module xil_defaultlib.ResGRU_Recurrent_Row_Product_1_1...
+Compiling module xil_defaultlib.ResGRU_Recurrent_Row_Product_1_2...
+Compiling module xil_defaultlib.ResGRU_Recurrent_Row_Product_1_3...
+Compiling module xil_defaultlib.ResGRU_Recurrent_Row_Product_1_4...
+Compiling module xil_defaultlib.ResGRU_Recurrent_Row_Product_2_0...
+Compiling module xil_defaultlib.ResGRU_Recurrent_Row_Product_2_1...
+Compiling module xil_defaultlib.ResGRU_Recurrent_Row_Product_2_2...
+Compiling module xil_defaultlib.ResGRU_Recurrent_Row_Product_2_3...
+Compiling module xil_defaultlib.ResGRU_Recurrent_Row_Product_2_4...
+Compiling module xil_defaultlib.ResGRU_Recurrent_Row_Product_3_0...
+Compiling module xil_defaultlib.ResGRU_Recurrent_Row_Product_3_1...
+Compiling module xil_defaultlib.ResGRU_Recurrent_Row_Product_3_2...
+Compiling module xil_defaultlib.ResGRU_Recurrent_Row_Product_3_3...
+Compiling module xil_defaultlib.ResGRU_Recurrent_Row_Product_3_4...
+Compiling module xil_defaultlib.ResGRU_Recurrent_Row_Product_4_0...
+Compiling module xil_defaultlib.ResGRU_Recurrent_Row_Product_4_1...
+Compiling module xil_defaultlib.ResGRU_Recurrent_Row_Product_4_2...
+Compiling module xil_defaultlib.ResGRU_Recurrent_Row_Product_4_3...
+Compiling module xil_defaultlib.ResGRU_Recurrent_Row_Product_4_4...
+Compiling module xil_defaultlib.ResGRU_Registered_Reset_Operand
+Compiling module xil_defaultlib.ResGRU_sparsemux_513_8_23_1_1(di...
+Compiling module xil_defaultlib.ResGRU_mul_8ns_7ns_15_1_1(NUM_ST...
+Compiling module xil_defaultlib.ResGRU_tanh_comb_ap_fixed_15_3_0...
+Compiling module xil_defaultlib.ResGRU_mul_15s_29s_29_1_1(NUM_ST...
+Compiling module xil_defaultlib.ResGRU_mul_18s_32s_32_1_1(NUM_ST...
+Compiling module xil_defaultlib.ResGRU_mul_15s_15s_30_1_1(NUM_ST...
+Compiling module xil_defaultlib.ResGRU_mul_15s_15ns_30_1_1(NUM_S...
+Compiling module xil_defaultlib.ResGRU_mul_15ns_15s_30_1_1(NUM_S...
+Compiling module xil_defaultlib.ResGRU_sparsemux_9_3_15_1_1(din0...
+Compiling module xil_defaultlib.ResGRU_mul_19s_15s_34_1_1(NUM_ST...
+Compiling module xil_defaultlib.ResGRU_am_submul_15s_15s_12ns_28...
+Compiling module xil_defaultlib.ResGRU_am_submul_15s_15s_12ns_28...
+Compiling module xil_defaultlib.ResGRU_flow_control_loop_delay_p...
+Compiling module xil_defaultlib.ResGRU_Loop_LOOP_T_proc
+Compiling module xil_defaultlib.fifo_lockstep_control
+Compiling module xil_defaultlib.ResGRU_fifo_w16_d2_S_ShiftReg(DE...
+Compiling module xil_defaultlib.ResGRU_fifo_w15_d2_S_ShiftReg(DE...
+Compiling module xil_defaultlib.ResGRU_fifo_w32_d2_S_ShiftReg(DE...
+Compiling module xil_defaultlib.ResGRU_fifo_w20_d2_S_ShiftReg(DE...
+Compiling module xil_defaultlib.ResGRU_fifo_w29_d2_S_ShiftReg(DE...
+Compiling module xil_defaultlib.ResGRU_fifo_w18_d2_S_ShiftReg(DE...
+Compiling module xil_defaultlib.ResGRU_fifo_w19_d2_S_ShiftReg(DE...
+Compiling module xil_defaultlib.ResGRU_fifo_w14_d2_S_ShiftReg(DE...
+Compiling module xil_defaultlib.ResGRU_fifo_w22_d2_S_ShiftReg(DE...
+Compiling module xil_defaultlib.ResGRU
+Compiling module xil_defaultlib.dpd_dma_core
+Compiling module xil_defaultlib.dpd_stream
+Compiling module xil_defaultlib.tb_stream
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot tb_stream_behav
+run_program: Time (s): cpu = 00:00:00 ; elapsed = 00:00:32 . Memory (MB): peak = 537.117 ; gain = 0.000
+INFO: [USF-XSim-69] 'elaborate' step finished in '32' seconds
+INFO: [USF-XSim-4] XSim::Simulate design
+INFO: [USF-XSim-61] Executing 'SIMULATE' step in 'C:/pbl_project/PBL_DPD_2026_BTeam/implementation/amp3_double/stream_overlap_sim/dma_sim.sim/sim_1/behav/xsim'
+INFO: [USF-XSim-98] *** Running xsim
+   with args "tb_stream_behav -key {Behavioral:sim_1:Functional:tb_stream} -tclbatch {tb_stream.tcl} -log {simulate.log}"
+INFO: [USF-XSim-8] Loading simulator feature
+Time resolution is 1 ps
+source tb_stream.tcl
+## set curr_wave [current_wave_config]
+## if { [string length $curr_wave] == 0 } {
+##   if { [llength [get_objects]] > 0} {
+##     add_wave /
+##     set_property needs_save false [current_wave_config]
+##   } else {
+##      send_msg_id Add_Wave-1 WARNING "No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console."
+##   }
+## }
+WARNING: [Wavedata 42-489] Can't add object "/tb_stream/iq" to the wave window because it has 230400 bits, which exceeds the display limit of 65536 bits.  To change the display limit, use the command "set_property display_limit <new limit> [current_wave_config]".
+WARNING: [Wavedata 42-489] Can't add object "/tb_stream/expected" to the wave window because it has 230400 bits, which exceeds the display limit of 65536 bits.  To change the display limit, use the command "set_property display_limit <new limit> [current_wave_config]".
+## run all
+STREAM_METRICS stress=0 clocks=16221 blocks=120 first_start=65 last_start=16011
+STREAM_WAITS input_only=0 output_only=0 both=0 input_backpressure=8273 output_backpressure=0
+OVERLAP_METRICS overlap_commands=119 overlap_reads=357 first_read=70 last_read=16142 max_boundary_gap=8
+PASS: 120 blocks, TLAST, all outputs
+$finish called at time : 162255 ns : File "C:/pbl_project/PBL_DPD_2026_BTeam/implementation/amp3_double/tb_stream.v" Line 71
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:48 . Memory (MB): peak = 576.762 ; gain = 0.000
+xsim: Time (s): cpu = 00:00:00 ; elapsed = 00:00:50 . Memory (MB): peak = 576.762 ; gain = 39.645
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'tb_stream_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for all
+launch_simulation: Time (s): cpu = 00:00:00 ; elapsed = 00:01:32 . Memory (MB): peak = 576.762 ; gain = 43.879
+# close_sim
+INFO: xsimkernel Simulation Memory Usage: 39348 KB (Peak: 39348 KB), Simulation CPU Usage: 47781 ms
+INFO: [Simtcl 6-16] Simulation closed
+# exit
+INFO: [Common 17-206] Exiting Vivado at Fri Dec  4 19:09:11 2026...

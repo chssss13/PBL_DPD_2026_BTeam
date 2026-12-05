@@ -1,0 +1,1 @@
+All 16384 nonnegative amp2 codes: amp and amp3 identical to baseline RTL. Xsim full model: 120 calls, 15360 output words match expected; channel 0 output cycles start 19,21,23,25,27,29. No X detected. Arbitrary reset and stalls not tested.
