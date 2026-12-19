@@ -1,9 +1,13 @@
 /build/
 /sim_build/
 /lan_build/
+/lan_build_v82/
+/lan_build_v82_12ns/
+/lan_build_v82_fast/
 /ps_sim_build/
 /prj_vitis_lan/
 /prj_vitis_lan_unified/
+/prj_vitis_lan_fast/
 /*.log
 /*.err
 /*.jou
